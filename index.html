@@ -246,7 +246,8 @@ button{cursor:pointer}
 /* ----- 1. 설정 (회사 정보·요금은 여기서만 바꾸면 화면 전체에 반영) ----- */
 const CONFIG = {
   storageKey: 'hj119.v1',
-  phone: '1544-1919',
+  phone: '1544-1919',        /* 화면에 보이는 대표번호 */
+  dial: '010-5834-7784',      /* 실제로 걸리는 번호 (대표번호 개통 전까지 임시) */
   company: {
     name: '(주)한강의기적', brand: '현장119', ceo: '(대표자명 입력)', bizNo: '(사업자등록번호 입력)',
     address: '서울특별시 강남구 (주소 입력)', email: '(이메일 입력)',
@@ -411,7 +412,7 @@ const Layout = {
       : `<div class="hd">${opt.tab ? '' : `<button class="ib bk" data-act="back" aria-label="뒤로">${ico('back')}</button>`}<h1>${esc(out.title || '')}</h1><span class="sp"></span>${opt.tab ? bell : ''}</div>`;
   },
   tabs(on) {
-    const t = [['home', '#/', '홈', 'home'], ['jobs', '#/jobs', '일자리', 'search'], ['call', 'tel:' + CONFIG.phone, '전화', 'phone'], ['alerts', '#/alerts', '알림', 'bell'], ['more', '#/more', '더보기', 'menu']];
+    const t = [['home', '#/', '홈', 'home'], ['jobs', '#/jobs', '일자리', 'search'], ['call', 'tel:' + CONFIG.dial, '전화', 'phone'], ['alerts', '#/alerts', '알림', 'bell'], ['more', '#/more', '더보기', 'menu']];
     $('tabs').innerHTML = `<div class="bar">${t.map(([k, h, l, i]) => k === 'call'
       ? `<a class="call" href="${h}"><span class="c">${ico(i)}</span><span>${CONFIG.phone}</span></a>`
       : `<a href="${h}" data-tab class="${on === k ? 'on' : ''}">${ico(i)}<span>${l}</span></a>`).join('')}</div>`;
@@ -432,15 +433,15 @@ const foot = () => `<footer class="foot"><b>${esc(CONFIG.company.name)} · ${esc
 
 /* 메인 배너 (옆으로 넘기기 · 자동 넘김) */
 const SLIDES = [
-  { h: '전화 한 통으로<br>로켓 채용', p: '말만 하면 상담원이 등록하고<br>맞는 사람에게 바로 알려요.', go: [CONFIG.phone + ' 전화하기', 'tel:' + CONFIG.phone], art: `<img class="art" src="${IMG.rocket}" alt="">` },
+  { h: '전화 한 통으로<br>로켓 채용', p: '말만 하면 상담원이 등록하고<br>맞는 사람에게 바로 알려요.', go: [CONFIG.phone + ' 전화하기', 'tel:' + CONFIG.dial], art: `<img class="art" src="${IMG.rocket}" alt="">` },
   { h: '오늘 일하고<br>오늘 일당 받으세요', p: '경비·청소·주방·건설<br>현장 일자리를 바로.', go: ['일자리 찾기', '#/jobs'], art: `<img class="ic3" src="${IMG.m3}" alt="">` },
   { h: '맞는 일이 생기면<br>문자로 알려 드려요', p: '전화로 하고 싶은 일과<br>동네만 말씀해 주세요.', go: ['내 알림 보기', '#/alerts'], art: `<img class="ic3" src="${IMG.m6}" alt="">` },
   { h: '우리 지역<br>지사장 모집', p: '인력사무소·용역업체<br>누구나 환영합니다.', go: ['지사 모집 안내', '#/branch'], art: `<img class="ic3" src="${IMG.m4}" alt="">` },
-  { h: '앱이 어려우면<br>' + CONFIG.phone, p: '말로 하시면 상담원이<br>대신 등록해 드려요.', go: ['전화 상담', 'tel:' + CONFIG.phone], art: `<img class="ic3" src="${IMG.m5}" alt="">` }
+  { h: '앱이 어려우면<br>' + CONFIG.phone, p: '말로 하시면 상담원이<br>대신 등록해 드려요.', go: ['전화 상담', 'tel:' + CONFIG.dial], art: `<img class="ic3" src="${IMG.m5}" alt="">` }
 ];
 /* 메인 메뉴 6칸 (아이템PR과 같은 3D 아이콘) */
 const MENU = [
-  ['k1', 'm1', '사람 구해요', 'tel:' + CONFIG.phone], ['k2', 'm2', '일 구해요', 'tel:' + CONFIG.phone], ['k3', 'm3', '오늘 급구', '#/jobs'],
+  ['k1', 'm1', '사람 구해요', 'tel:' + CONFIG.dial], ['k2', 'm2', '일 구해요', 'tel:' + CONFIG.dial], ['k3', 'm3', '오늘 급구', '#/jobs'],
   ['k4', 'm4', '지사 모집', '#/branch'], ['k5', 'm5', '회사소개', '#/about'], ['k6', 'm6', '내 알림', '#/alerts']
 ];
 const Banner = {
@@ -482,7 +483,7 @@ V.jobs = ({ cat }) => {
     <div class="pills" style="margin-top:8px">${[['all', '전체 지역']].concat(used.map(r => [r, r])).map(([v, n]) => `<button data-act="jReg" data-k="${v}" class="${JF.region === v ? 'on' : ''}">${n}</button>`).join('')}</div>
     <p class="note" style="margin:14px 0 10px">${l.length}건 · 급구가 먼저 나와요</p>
     <div class="jl">${l.map(jobCard).join('') || '<div class="emp">조건에 맞는 일자리가 아직 없어요<br>알림을 걸어 두면 생길 때 알려 드려요</div>'}</div>
-    <a class="tel" href="tel:${CONFIG.phone}" style="margin-top:16px">${ico('phone')}<span><b>${CONFIG.phone} 전화로 알림 등록</b><small>무료 · 맞는 일이 생기면 문자로</small></span></a>
+    <a class="tel" href="tel:${CONFIG.dial}" style="margin-top:16px">${ico('phone')}<span><b>${CONFIG.phone} 전화로 알림 등록</b><small>무료 · 맞는 일이 생기면 문자로</small></span></a>
   </div>` };
 };
 
@@ -505,7 +506,7 @@ const pairs = l => l.map(x => [x, x]);
 
 V.seek = () => { const me = Store.db.me || {};
   return { title: '일자리 알림 받기', html: `<div class="pg">
-    <a class="tel" href="tel:${CONFIG.phone}">${ico('phone')}<span><b>전화로 등록하기 ${CONFIG.phone}</b><small>말로 하시면 상담원이 대신 적어 드려요</small></span></a>
+    <a class="tel" href="tel:${CONFIG.dial}">${ico('phone')}<span><b>전화로 등록하기 ${CONFIG.phone}</b><small>말로 하시면 상담원이 대신 적어 드려요</small></span></a>
     <form class="frm" data-form="seek" style="margin-top:22px" novalidate>
       <label class="fl"><b>이름<em>*</em></b><input name="n" maxlength="10" value="${esc(me.n || '')}" autocomplete="name"></label>
       <label class="fl"><b>휴대폰<em>*</em><small>알림 문자를 받을 번호</small></b><input name="tel" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" value="${esc(me.tel || '')}"></label>
@@ -519,7 +520,7 @@ V.seek = () => { const me = Store.db.me || {};
     </form></div>` }; };
 
 V.post = () => ({ title: '구인 등록', html: `<div class="pg">
-  <a class="tel" href="tel:${CONFIG.phone}">${ico('phone')}<span><b>전화로 등록하기 ${CONFIG.phone}</b><small>사장님은 말씀만 하세요. 상담원이 등록해 드려요</small></span></a>
+  <a class="tel" href="tel:${CONFIG.dial}">${ico('phone')}<span><b>전화로 등록하기 ${CONFIG.phone}</b><small>사장님은 말씀만 하세요. 상담원이 등록해 드려요</small></span></a>
   <form class="frm" data-form="post" style="margin-top:22px" novalidate>
     <div class="fl"><b>직종<em>*</em></b>${opts('cat', CATS.map(c => [c.id, c.n]))}</div>
     <label class="fl"><b>제목<em>*</em></b><input name="t" maxlength="24" placeholder="예) 역삼동 한식당 주방보조"></label>
@@ -563,7 +564,7 @@ V.seeked = () => { const me = Store.db.me; if (!me) return { redirect: '#/seek' 
 
 V.alerts = () => { const me = Store.db.me;
   if (!me) return { title: '알림', html: `<div class="pg"><div class="done"><span class="ck2" style="background:var(--red-s);color:var(--red)">${ico('bell')}</span><h2>아직 알림 등록 전이에요</h2><p>하고 싶은 일과 동네를 알려 주시면<br>맞는 일이 생길 때 문자로 알려 드려요.</p></div>
-    <a class="btn red full" href="tel:${CONFIG.phone}" style="margin-top:20px">${ico('phone')}${CONFIG.phone} 전화로 등록</a><a class="btn line full" href="#/seek" style="margin-top:8px">폰으로 직접 등록하기</a></div>` };
+    <a class="btn red full" href="tel:${CONFIG.dial}" style="margin-top:20px">${ico('phone')}${CONFIG.phone} 전화로 등록</a><a class="btn line full" href="#/seek" style="margin-top:8px">폰으로 직접 등록하기</a></div>` };
   const l = Match.jobsFor(me);
   return { title: '알림', html: `<div class="pg">
     <div class="me">${ico('user')}<span class="tx"><b>${esc(me.n)}님의 알림 조건</b><small>${me.cats.map(c => catOf(c).n).join('·')} · ${me.regions.join('·')}</small></span><a class="btn gry sm" href="#/seek">바꾸기</a></div>
@@ -572,7 +573,7 @@ V.alerts = () => { const me = Store.db.me;
 
 V.more = () => ({ title: '더보기', html: `<div class="pg">
   <div class="menu"><h3>이용하기</h3>
-    <a href="tel:${CONFIG.phone}">${ico('phone')}전화로 등록 ${CONFIG.phone}${ico('chev', 'chv')}</a>
+    <a href="tel:${CONFIG.dial}">${ico('phone')}전화로 등록 ${CONFIG.phone}${ico('chev', 'chv')}</a>
     <a href="#/seek">${ico('user')}폰으로 직접 등록 (구직자)${ico('chev', 'chv')}</a>
     <a href="#/post">${ico('building')}폰으로 직접 등록 (업체)${ico('chev', 'chv')}</a>
     <a href="#/price">${ico('won')}요금 안내${ico('chev', 'chv')}</a>
@@ -727,7 +728,7 @@ const FORMS = {
 function bind() {
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && !a.hasAttribute('data-act')) { e.preventDefault(); const h = a.getAttribute('href'); go(h, a.hasAttribute('data-replace') || a.hasAttribute('data-tab')); return; }
+    if (a && !a.hasAttribute('data-act')) { e.preventDefault(); const h = a.getAttribute('href'); go(h, a.hasAttribute('data-replace')); return; }
     const op = e.target.closest('.ops button');
     if (op) { const box = op.parentNode, inp = box.nextElementSibling;
       if (box.hasAttribute('data-multi')) { op.classList.toggle('on'); inp.value = [...box.querySelectorAll('.on')].map(x => x.dataset.v).join(','); }
