@@ -99,31 +99,28 @@ button{cursor:pointer}
 .hc::after{content:'';position:absolute;right:-26px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.1)}
 .callbar{display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:18px;background:var(--red-s);color:#b91c1c}
 .callbar>.ico{flex:none;width:26px;height:26px;stroke-width:2.2}
-.callbar span{flex:1;min-width:0}.callbar b{display:block;font-size:21px;font-weight:900;letter-spacing:-.3px}.callbar small{display:block;font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callbar span{flex:1;min-width:0}.callbar b{display:block;font-size:21px;font-weight:900;letter-spacing:-.3px}.callbar small{display:block;font-size:13px;font-weight:600;color:var(--sub);line-height:1.35}
 .callbar em{flex:none;font-style:normal;height:36px;line-height:36px;padding:0 14px;border-radius:18px;background:#e11d2e;color:#fff;font-size:15px;font-weight:900}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:16px;background:var(--soft)}
 .seg button{height:46px;border-radius:12px;font-size:16px;font-weight:800;color:var(--sub);white-space:nowrap}
 .seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.1)}
 .seg em{font-style:normal;margin-left:4px;color:var(--navy)}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
 .sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .sg button{height:44px;padding:0 4px;border-radius:12px;border:1.5px solid #e3e7ec;background:#fff;font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.4px}
 .sg button em{font-style:normal;margin-left:3px;font-size:12.5px;color:#e11d2e}
 .sg button.z{color:var(--mute)}.sg button.on{border-color:var(--navy);background:var(--navy);color:#fff}.sg button.on em{color:#fde047}
 .pick{padding:26px 0 6px;text-align:center;font-size:15px;color:var(--mute)}
-/* 지사장 화면 (체험) */
-.pt-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;background:#fff5e6;color:#b45309;font-size:13.5px;font-weight:700}
-.pt-top .ico{flex:none;width:18px;height:18px}
-.pt-top select{margin-left:auto;height:36px;padding:0 8px;border-radius:10px;border:1.5px solid #fed7aa;background:#fff;font-size:14.5px;font-weight:800;color:var(--ink)}
-.pt-h{margin-top:16px;font-size:23px;font-weight:900;letter-spacing:-.8px}
-.pt-c{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--sub)}.pt-c b{color:var(--navy);font-weight:900;letter-spacing:.5px}
-.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.kp div{padding:14px;border-radius:16px;background:var(--soft)}
-.kp small{display:block;font-size:13px;font-weight:700;color:var(--sub)}.kp b{display:block;margin-top:2px;font-size:21px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
-.kp .hi{background:var(--navy);color:#fff}.kp .hi small{color:#c7d2fe}.kp .hi b{color:#fde047}
-.rule{margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px dashed #c7d2fe;font-size:13.5px;line-height:1.6;color:var(--sub)}.rule b{color:var(--ink)}
-.od{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
-.od .tx{flex:1;min-width:0}.od .tx b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.od .tx small{font-size:12.5px;color:var(--mute)}
-.od .am{flex:none;text-align:right}.od .am b{display:block;font-size:15px;font-weight:900;color:var(--navy)}.od .am small{font-size:12.5px;color:var(--mute)}
+/* 업종별: 흰 카드 속 선 아이콘 격자 */
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.cg a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:84px;border:1.5px solid #e3e7ec;border-radius:16px;background:#fff;font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.4px}
+.cg a .ico{width:28px;height:28px;color:var(--navy);stroke-width:1.9}
+.cg a em{position:absolute;top:6px;right:8px;font-style:normal;font-size:12.5px;font-weight:800;color:#e11d2e}
+.cg a.z{color:var(--mute)}.cg a.z .ico{color:#b6bdc8}
+.cg a.on{border-color:var(--navy);background:var(--navy-s)}
+.rep{display:block;margin:18px auto 0;font-size:13px;font-weight:700;color:var(--mute);text-decoration:underline}
+.mj{padding:16px;border:1.5px solid var(--line);border-radius:var(--r)}
+.mj+.mj{margin-top:10px}
 /* 등록 방법 선택 */
 .sbar{display:flex;align-items:center;gap:6px;margin:2px 0 6px -8px}
 .sbar .chip{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px 0 9px;border-radius:15px;background:var(--navy-s);color:var(--navy);font-size:14px;font-weight:800;white-space:nowrap}
@@ -147,29 +144,6 @@ button{cursor:pointer}
 .rb .go .ico{width:20px;height:20px;stroke-width:2.4}
 .rb.blue .go{color:var(--navy)}.rb.red .go{color:#e11d2e}
 .cnote{margin-top:14px;text-align:center;font-size:12.5px;font-weight:600;color:var(--mute)}
-/* 메인: 전국 전체 보기 · 지역별 건수 */
-.allj{display:flex;align-items:center;gap:8px;margin-top:14px;height:52px;padding:0 12px 0 14px;border-radius:14px;background:var(--navy-s);color:var(--navy)}
-.allj>.ico{width:22px;height:22px;stroke-width:2.2}
-.allj b{flex:1;min-width:0;font-size:15.5px;font-weight:900;white-space:nowrap}
-.allj em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
-.allj .chv{width:16px;height:16px;stroke-width:2.4}
-.allj.sk{margin-top:8px;background:#e8f7ef;color:#0f7a4d}
-.skc{margin-top:12px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0f8a57 0%,#16a34a 60%,#22c55e 100%);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.22)}
-.skc h3{font-size:20px;font-weight:900;letter-spacing:-.6px}.skc p{margin-top:2px;font-size:13.5px;font-weight:600;opacity:.95}
-.skc .btns{margin-top:12px}.skc .btn{height:46px;padding:0 8px;font-size:15.5px}
-.skc .btn.w{background:#fff;color:#0f7a4d}.skc .btn.o{background:rgba(255,255,255,.18);color:#fff}
-.skc .btn .ico{width:18px;height:18px}
-/* 지역 화면: 위 등록 배너 두 칸 + 아래 그 지역 일자리 */
-.ask{margin-top:12px;font-size:14px;font-weight:800;color:var(--sub)}
-.rb2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
-.rb2 .rb{margin-top:0;padding:14px 12px 12px;border-radius:18px;box-shadow:0 6px 16px rgba(15,23,42,.14)}
-.rb2 .rb::before{width:100px;height:100px;right:-28px;top:-28px}
-.rb2 .bi{position:relative;right:auto;top:auto;width:38px;height:38px;border-radius:12px}
-.rb2 .bi .ico{width:21px;height:21px}
-.rb2 h3{margin-top:8px;font-size:20px;letter-spacing:-.8px;white-space:nowrap}
-.rb2 p{margin-top:2px;font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:-.5px}
-.rb2 .go{margin-top:10px;height:40px;border-radius:11px;font-size:14.5px;gap:3px}
-.rb2 .go .ico{width:16px;height:16px}
 .lh{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
 .lh h3{font-size:20px;font-weight:900;letter-spacing:-.6px;white-space:nowrap}
 .lh h3 em{font-style:normal;color:var(--navy)}
@@ -221,8 +195,6 @@ button{cursor:pointer}
 .fsec .fl input,.fsec .fl select,.fsec .fl textarea{height:50px;border-radius:12px;font-size:16px}
 .fsec .fl textarea{height:88px}
 .fsec .ops button.on{border-color:var(--navy);background:var(--navy);color:#fff}
-.ops.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.ops.g4 button{height:42px;padding:0 2px;font-size:14px;letter-spacing:-.5px}
 .ops.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ops.g3 button{height:44px;padding:0 4px;font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -234,6 +206,7 @@ button{cursor:pointer}
 .stp span{flex:1;padding-left:3px;font-size:16px;font-weight:800}
 .btn.navy{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.28)}
 /* 큰 글씨: 본문만 1.2배 */
+[hidden]{display:none!important}
 html.big #view{zoom:1.2}
 /* ===== 움직임 (액션) — '동작 줄이기' 설정한 휴대폰은 끔 ===== */
 @media (prefers-reduced-motion:no-preference){
@@ -248,14 +221,12 @@ html.big #view{zoom:1.2}
   /* 화면이 바뀔 때 본문이 아래에서 올라옴 */
   #view.enter>*{animation:upIn .38s cubic-bezier(.2,.8,.2,1) both}
   /* 지역 카드·일자리 카드가 차례로 톡톡 */
-  #view.enter .jc,#view.enter .mj,#view.enter .al{animation:upIn .4s cubic-bezier(.2,.8,.2,1) both}
   #view.enter .jl .jc:nth-child(2){animation-delay:.06s}#view.enter .jl .jc:nth-child(3){animation-delay:.12s}#view.enter .jl .jc:nth-child(4){animation-delay:.18s}#view.enter .jl .jc:nth-child(n+5){animation-delay:.24s}
-  #view.enter .rb2 .rb,#view.enter>.rb{animation:popIn .45s cubic-bezier(.2,.8,.2,1) both}
-  #view.enter .rb2 .rb+.rb,#view.enter>.rb+.rb{animation-delay:.08s}
   #view.enter .fsec{animation:upIn .4s both}#view.enter .fsec:nth-of-type(2){animation-delay:.06s}#view.enter .fsec:nth-of-type(3){animation-delay:.12s}
   /* 건수 숫자 뿅 */
   #view.enter .hc{animation:popIn .42s cubic-bezier(.2,.8,.2,1) both}#view.enter .hc+.hc{animation-delay:.07s}
-  #view.enter .sg button{animation:popIn .35s both}
+  #view.enter .sg button,#view.enter .cg a{animation:popIn .35s both}
+  #view.enter .jc,#view.enter .mj{animation:upIn .4s cubic-bezier(.2,.8,.2,1) both}
   .callbar .ico{animation:ring 2.8s ease-in-out infinite;transform-origin:50% 60%}
   /* 전화 아이콘은 가끔 따르릉 */
   .rb.red .bi .ico,.rb.red .go .ico,.bbar .btn.red .ico,.tline .ico,.tel .ico{animation:ring 2.8s ease-in-out infinite;transform-origin:50% 60%}
@@ -269,81 +240,23 @@ html.big #view{zoom:1.2}
   /* 급구는 살짝 깜빡 · 알림 숫자는 파동 */
   .bdg.r{animation:blink 1.6s ease-in-out infinite}
   #hdr .ib i{animation:pulse 2s infinite}
-  .allj>.ico{animation:floaty 2.6s ease-in-out infinite}
   /* AI 상담원 말풍선 */
-  .ai-log p{animation:popIn .35s cubic-bezier(.2,.8,.2,1) both;transform-origin:left bottom}.ai-log .me{transform-origin:right bottom}
-  .phn.on .num{animation:blink 1.4s ease-in-out infinite}
 }
 /* 누를 때 쏙 들어가는 느낌 (모든 버튼·카드) */
-.hc,.seg button,.sg button,.callbar,.jc,.rb,.btn,.allj,.bigb,.ops button,.pills button,.keys button,.menu a,.menu button,.mj,.say,.tel,.al{transition:transform .12s ease,background-color .15s,box-shadow .15s}
-.hc:active,.callbar:active,.jc:active,.rb:active,.allj:active,.mj:active,.tel:active,.al:active{transform:scale(.97)}
-.btn:active,.bigb:active,.ops button:active,.pills button:active,.keys button:active,.say:active{transform:scale(.95)}
+.hc,.seg button,.sg button,.cg a,.callbar,.jc,.rb,.btn,.bigb,.ops button,.pills button,.keys button,.menu a,.menu button,.mj,.say,.tel,.al{transition:transform .12s ease,background-color .15s,box-shadow .15s}
+.hc:active,.callbar:active,.cg a:active,.jc:active,.rb:active,.mj:active,.tel:active,.al:active{transform:scale(.97)}
+.btn:active,.bigb:active,.ops button:active,.pills button:active{transform:scale(.95)}
 .menu a:active,.menu button:active{background:var(--soft)}
 .rb{overflow:hidden}
 .bigb{flex:none;height:32px;padding:0 10px 0 8px;border-radius:16px;background:#fff;color:#1e3a8a;font-size:13px;font-weight:900;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;letter-spacing:-.4px}
 .bigb b{font-size:17px;line-height:1}
 html.big .bigb{background:#fde047}
-.bdg.pub{background:#eef7f0;color:#15803d}
-/* 공고 듣기 · 신뢰 */
-.say{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:14px;border-radius:14px;background:var(--navy-s);color:var(--navy);font-size:16px;font-weight:800}
-.say .ico{width:20px;height:20px}
-.trust{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px;border-radius:16px;background:var(--green-s);color:var(--green)}
-.trust .ico{flex:none;width:26px;height:26px}.trust b{display:block;font-size:16px;font-weight:900}.trust small{font-size:13px;color:var(--sub)}
-.trust.new{background:var(--soft);color:var(--sub)}
-.sub-l{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;margin-top:6px;font-size:14px;font-weight:700;color:var(--mute)}
-.sub-l .ico{width:15px;height:15px}
-/* 체험: 전화로 듣는 일자리 (ARS) */
-.phn{margin-top:6px;padding:18px 16px 20px;border-radius:26px;background:#0f172a;color:#fff}
-.phn .st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#93c5fd}
-.phn .st i{width:9px;height:9px;border-radius:50%;background:#475569}.phn.on .st i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
-.phn .num{margin-top:6px;font-size:30px;font-weight:900;letter-spacing:.5px}
-.phn .cap{min-height:118px;margin-top:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.08);font-size:17px;line-height:1.55;font-weight:600}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
-.keys button{height:58px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:26px;font-weight:800}
-.keys button:active{background:rgba(255,255,255,.28)}
-.phn .bt{display:grid;grid-template-columns:1fr;margin-top:14px}
-.phn .bt .btn{height:56px;font-size:18px}
 .btn.green{background:#16a34a;color:#fff}
-/* 체험: AI 상담원 */
-.ai-log{display:grid;gap:10px;margin-top:8px}
-.ai-log p{max-width:86%;padding:12px 14px;border-radius:18px;font-size:16px;line-height:1.5}
-.ai-log .bot{justify-self:start;background:var(--soft);border-top-left-radius:6px}
-.ai-log .bot b{display:block;margin-bottom:2px;font-size:12.5px;color:var(--navy)}
-.ai-log .me{justify-self:end;background:var(--navy);color:#fff;border-top-right-radius:6px;font-weight:700}
-.ai-ans{margin-top:14px}
-.ai-ans .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.ai-ans .ops button{height:50px;padding:0 4px;font-size:16px;color:var(--ink)}
-.ai-ans .ops.w2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ai-in{display:flex;gap:8px}.ai-in input{flex:1;min-width:0;height:54px;padding:0 14px;border-radius:14px;border:1.5px solid #dfe3e8;font-size:18px;outline:0}
-.ai-in .btn{flex:none}
-.ai-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:16px;background:var(--navy-s);color:var(--navy);font-size:14px;font-weight:800}
-.ai-top button{height:34px;padding:0 12px;border-radius:17px;background:#fff;font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap}
-/* 출근 확인 (일 끝나고 받는 문자) */
-.ckq{margin-top:10px;padding:20px 18px;border-radius:20px;background:var(--soft);text-align:center}
-.ckq h2{font-size:22px;font-weight:900;line-height:1.35}.ckq p{margin-top:6px;font-size:15px;color:var(--sub)}
-.ckq .btns{margin-top:16px}.ckq .btn{height:58px;font-size:18px}
 /* 내가 올린 공고 */
 .mj{padding:16px;border:1.5px solid var(--line);border-radius:var(--r)}
 .mj+.mj{margin-top:10px}
 .mj h3{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mj .nb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.mj .nb div{padding:10px 4px;border-radius:12px;background:var(--soft);text-align:center}
-.mj .nb b{display:block;font-size:18px;font-weight:900}.mj .nb small{font-size:12px;color:var(--sub)}
 .mj .btns{margin-top:10px}.mj .btn{height:46px;font-size:15.5px}
-/* 홍보 전단 (인쇄) */
-.flyer{position:relative;margin-top:6px;padding:22px 18px 0;border:2px solid #111;border-radius:6px;background:#fff;text-align:center;overflow:hidden}
-.flyer img{height:44px}
-.flyer .h{margin-top:14px;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:-1px}
-.flyer .h em{font-style:normal;color:#e11d2e}
-.flyer .ph{margin-top:12px;font-size:46px;font-weight:900;letter-spacing:-1px;color:#e11d2e;white-space:nowrap}
-.flyer .ls{margin-top:6px;font-size:17px;font-weight:800}
-.flyer .cs{margin-top:12px;padding:10px;border-radius:10px;background:#f3f4f6;font-size:16px;font-weight:800;line-height:1.6}
-.flyer .ft{margin-top:10px;font-size:13px;color:#4b5563}
-.tear{display:grid;grid-template-columns:repeat(8,1fr);margin:16px -18px 0;border-top:2px dashed #111}
-.tear span{height:124px;display:flex;align-items:center;justify-content:center;gap:2px;writing-mode:vertical-rl;font-size:14px;font-weight:900;white-space:nowrap}
-.tear b{font-size:12px;color:#e11d2e}
-.tear span+span{border-left:1.5px dashed #111}
-@media print{@page{size:A4;margin:12mm}html,body{height:auto;background:#fff}body *{visibility:hidden}.flyer,.flyer *{visibility:visible}.flyer{position:absolute;left:0;top:0;width:100%;margin:0;border:0}.flyer .h{font-size:44px}.flyer .ph{font-size:88px}.flyer .ls,.flyer .cs{font-size:26px}.flyer img{height:80px}.tear span{height:220px;font-size:24px}.tear b{font-size:18px}}
 .tline{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;font-size:14px;font-weight:800;color:#e11d2e}
 .tline .ico{width:18px;height:18px}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--soft);font-size:14.5px;line-height:1.55;color:var(--sub)}
@@ -395,9 +308,6 @@ html.big .bigb{background:#fde047}
 .info div{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .info small{flex:none;width:84px;color:var(--mute);font-size:14.5px}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vac{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:48px;padding:8px 12px;border-radius:14px;background:#fff5e6;color:#b45309;font-size:14.5px;font-weight:800}
-.vac .ico{flex:none;width:20px;height:20px}.vac b{flex:1;min-width:0;line-height:1.35}.vac em{flex:none;font-style:normal;font-size:12.5px;padding:3px 8px;border-radius:10px;background:#f59e0b;color:#fff}
-.vac.on{background:var(--green-s);color:var(--green)}
 .agt{margin-top:12px;padding:20px 18px;border-radius:22px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid #fed7aa}
 .agt small{font-size:13px;font-weight:800;color:#c2410c}
 .agt h3{margin-top:4px;font-size:21px;font-weight:900;line-height:1.35;letter-spacing:-.6px}
@@ -443,10 +353,8 @@ html.big .bigb{background:#fde047}
 
 /* ----- 1. 설정 (회사 정보·요금은 여기서만 바꾸면 화면 전체에 반영) ----- */
 const CONFIG = {
-  storageKey: 'hj119.v4',
+  storageKey: 'hj119.v5',
   siteUrl: 'https://msmsms680916-cpu.github.io/119/',  /* 소개 문자·전단에 들어가는 주소 */
-  branchOpen: [],
-  share: { base: 0.3, ref: 0.5, day: 10 },  /* 지사 배분율(기본·지사 추천 업체)과 매달 정산일 — 계약 때 확정 */     /* 지사가 계약된 시·도 (예: ['seoul']) — 여기 없는 지역은 '지사 모집 중(공석)'으로 보임 */
   phone: '1544-1919',        /* 화면에 보이는 대표번호 */
   dial: '010-5834-7784',      /* 실제로 걸리는 번호 (대표번호 개통 전까지 임시) */
   company: {
@@ -496,6 +404,11 @@ const P = {
   c_build: '<path d="M4 16.5a8 8 0 0 1 16 0"/><path d="M2.5 16.5h19v2.5h-19zM10 8.6V6.5h4v2.1"/>',
   c_box: '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/>',
   c_move: '<path d="M3 6.5h11v10H3zM14 10h4l3 3.5v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  c_skill: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-2.5z"/>',
+  c_drive: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.6 10.5 10 12M20.4 10.5 14 12M12 14v6.5"/>',
+  c_factory: '<path d="M3 20V10l5 3v-3l5 3V6h3l1 0v14z"/><path d="M17 6V3.5h2.5V20M3 20h18"/>',
+  c_farm: '<path d="M12 20v-8"/><path d="M12 12c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5zM12 14c0-3-2.3-5-5.5-5 0 3 2.3 5 5.5 5z"/><path d="M5 20h14"/>',
+  c_care: '<path d="M12 19.5s-7-4.3-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.2c0 5-7 9.3-7 9.3z"/>',
   c_etc: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
 };
 /* 로고 그림 (파일 안에 넣음) */
@@ -507,11 +420,15 @@ const nf = n => Number(n || 0).toLocaleString('ko-KR');
 const won = n => nf(n) + '원';
 
 /* ----- 3. 기본 데이터 ----- */
+/* 직종 12개 (메인 업종별 · 등록 · 알림 매칭에 같이 씀) */
 const CATS = [
-  { id: 'guard', n: '경비', i: 'c_guard' }, { id: 'clean', n: '청소', i: 'c_clean' }, { id: 'kitchen', n: '주방보조', i: 'c_kitchen' }, { id: 'park', n: '주차', i: 'c_park' },
-  { id: 'build', n: '건설', i: 'c_build' }, { id: 'box', n: '물류·택배', i: 'c_box' }, { id: 'move', n: '이사·운반', i: 'c_move' }, { id: 'etc', n: '행사·기타', i: 'c_etc' }
+  { id: 'build', n: '건설인부', i: 'c_build' }, { id: 'skill', n: '건설기술', i: 'c_skill' }, { id: 'box', n: '물류·상하차', i: 'c_box' },
+  { id: 'drive', n: '운전·배송', i: 'c_drive' }, { id: 'guard', n: '경비·보안', i: 'c_guard' }, { id: 'clean', n: '청소·미화', i: 'c_clean' },
+  { id: 'kitchen', n: '주방·식당', i: 'c_kitchen' }, { id: 'move', n: '이사·운반', i: 'c_move' }, { id: 'factory', n: '공장·포장', i: 'c_factory' },
+  { id: 'etc', n: '행사·주차', i: 'c_park' }, { id: 'farm', n: '농장일', i: 'c_farm' }, { id: 'care', n: '돌봄·가사', i: 'c_care' }
 ];
-const catOf = id => CATS.find(c => c.id === id) || CATS[7];
+const LICENSES = ['1종 보통', '1종 대형', '2종 보통', '지게차', '굴삭기', '화물운송 자격'];
+const catOf = id => CATS.find(c => c.id === id) || CATS[9];
 const REGIONS = ['강남구', '서초구', '송파구', '강동구', '관악구', '동작구', '영등포구', '구로구', '마포구', '성동구', '광진구', '노원구', '성남시', '하남시', '용인시', '수원시'];
 /* 시·도 — 메인 지역 선택 순서 그대로. lb: 카드에 보이는 글자, s: 짧은 이름, gu: 고를 수 있는 구·시 (없으면 직접 입력) */
 const SIDO = [
@@ -552,13 +469,11 @@ function seed() {
       { id: 'j3', cat: 'guard', t: '오피스텔 야간 경비', co: '○○관리', region: '송파구', place: '문정동 오피스텔', date: d(2), time: '19:00~07:00', pay: 130000, n: 1, urgent: 0, tel: '0507-1234-5603', memo: '격일 근무 가능자 우대. 60대 가능', at: now - 3 * H },
       { id: 'j4', cat: 'clean', t: '사무실 건물 계단 청소', co: '○○클린', region: '강남구', place: '삼성동 업무빌딩', date: d(1), time: '06:00~10:00', pay: 60000, n: 2, urgent: 0, tel: '0507-1234-5604', memo: '오전 4시간. 장기 근무 가능', at: now - 4 * H },
       { id: 'j5', cat: 'box', t: '물류센터 상하차', co: '○○물류', region: '성남시', place: '성남 물류센터 (셔틀 운행)', date: d(1), time: '18:00~03:00', pay: 140000, n: 10, urgent: 1, tel: '0507-1234-5605', memo: '셔틀: 강남역·모란역', at: now - 5 * H },
-      { id: 'j6', cat: 'park', t: '예식장 주차 안내', co: '○○웨딩홀', region: '영등포구', place: '여의도 웨딩홀', date: d(3), time: '10:00~16:00', pay: 90000, n: 3, urgent: 0, tel: '0507-1234-5606', memo: '주말 행사. 형광 조끼 지급', at: now - 6 * H },
+      { id: 'j6', cat: 'etc', t: '예식장 주차 안내', co: '○○웨딩홀', region: '영등포구', place: '여의도 웨딩홀', date: d(3), time: '10:00~16:00', pay: 90000, n: 3, urgent: 0, tel: '0507-1234-5606', memo: '주말 행사. 형광 조끼 지급', at: now - 6 * H },
       { id: 'j7', cat: 'move', t: '이사 짐 운반 보조', co: '○○익스프레스', region: '관악구', place: '신림동 → 동작구', date: d(1), time: '08:00~15:00', pay: 130000, n: 2, urgent: 0, tel: '0507-1234-5607', memo: '힘쓰는 일. 식사 제공', at: now - 8 * H },
       { id: 'j8', cat: 'kitchen', t: '구내식당 배식·설거지', co: '○○급식', region: '구로구', place: '구로디지털단지 구내식당', date: d(2), time: '09:00~15:00', pay: 85000, n: 2, urgent: 0, tel: '0507-1234-5608', memo: '월~금 장기 가능', at: now - 10 * H },
       { id: 'j9', cat: 'etc', t: '전시회 부스 설치·철거', co: '○○이벤트', region: '강남구', place: '코엑스', date: d(4), time: '08:00~18:00', pay: 150000, n: 6, urgent: 0, tel: '0507-1234-5609', memo: '이틀 연속 가능자 우대', at: now - 12 * H },
-      { id: 'j11', cat: 'guard', t: '아파트 경비원 (격일제)', co: '○○주택관리', region: '노원구', place: '상계동 아파트 단지', date: d(3), time: '07:00~07:00 격일', pay: 110000, n: 1, urgent: 0, tel: '02-0000-1111', memo: '공공 채용정보 예시. 60세 이상 가능', src: 'pub', at: now - 20 * H },
-      { id: 'j12', cat: 'clean', t: '공공기관 청사 미화원', co: '○○시설관리', region: '수원시', place: '수원 청사', date: d(5), time: '06:00~15:00', pay: 95000, n: 2, urgent: 0, tel: '031-000-2222', memo: '공공 채용정보 예시. 주 5일', src: 'pub', at: now - 22 * H },
-      { id: 'j13', cat: 'park', t: '공영주차장 관리원', co: '○○공단', region: '고양시', place: '일산 공영주차장', date: d(4), time: '09:00~18:00', pay: 100000, n: 1, urgent: 0, tel: '031-000-3333', memo: '공공 채용정보 예시', src: 'pub', at: now - 24 * H },
+      { id: 'j14', cat: 'drive', t: '1톤 화물 납품 기사', co: '○○유통', region: '성남시', place: '성남 물류창고 출발', date: d(1), time: '06:00~15:00', pay: 160000, n: 1, urgent: 1, tel: '031-000-4444', memo: '1종 보통 이상. 수도권 마트 납품', lic: '1종 보통', at: now - 2 * H },
       { id: 'j10', cat: 'clean', t: '아파트 입주 청소', co: '○○홈케어', region: '하남시', place: '하남 미사 신축 아파트', date: d(2), time: '09:00~18:00', pay: 130000, n: 4, urgent: 1, tel: '0507-1234-5610', memo: '경력자 우대. 도구 지급', at: now - 14 * H }
     ],
     seekers: [
@@ -573,13 +488,10 @@ function seed() {
     orders: [],        /* 구인업체 결제 */
     sent: [],          /* 보낸 알림 기록 (관리자) */
     branches: [],      /* 지사 문의 */
-    mine: [],          /* 이 휴대폰에서 올린 공고 (또 올리기) */
-    /* 업체 평가: [일당 정상 지급 답변 수, 전체 답변 수] — 일 끝난 뒤 구직자 문자 답으로 쌓임 */
-    trust: { '○○한식': [37, 38], '○○건설': [96, 98], '○○관리': [22, 22], '○○클린': [15, 16], '○○물류': [203, 210], '○○웨딩홀': [11, 11], '○○익스프레스': [8, 9], '○○급식': [41, 41], '○○이벤트': [18, 19], '○○홈케어': [27, 28] }
+    mine: [],          /* 이 휴대폰에서 올린 공고 (마감하기) */
+    reports: [],       /* 허위 공고 신고 */
   };
   db.jobs.forEach(j => { j.sido = sidoOf(j.region); });
-  /* 시연용 결제: 일반 공고마다 1건 (몇 곳은 지사 추천 업체) */
-  db.orders = db.jobs.filter(j => j.src !== 'pub').map((j, i) => ({ job: j.id, amt: 9900 + (j.urgent ? 5000 : 0), plan: 'one', ref: i % 3 === 1 ? 1 : 0, at: j.at }));
   return db;
 }
 
@@ -601,31 +513,6 @@ const Match = {
   jobsFor(s) { return Store.live().filter(j => this.ok(j, s)); },
   unread() { const me = Store.db.me; return me ? this.jobsFor(me).filter(j => !Store.db.read.includes(j.id)).length : 0; }
 };
-
-/* ----- 5-1. 소리로 읽어 주기 (휴대폰 내장 음성) ----- */
-const Say = {
-  ok: typeof speechSynthesis !== 'undefined',
-  on: true,
-  say(t, done) {
-    if (!this.ok || !this.on) { if (done) setTimeout(done, 0); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.95;
-    const v = speechSynthesis.getVoices().find(x => /^ko/i.test(x.lang)); if (v) u.voice = v;
-    if (done) { /* 일부 휴대폰은 다 읽었다는 신호를 안 줘서, 글 길이만큼 기다렸다가도 넘어감 */
-      let fired = false; const fin = () => { if (!fired) { fired = true; done(); } };
-      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + t.length * 230);
-    }
-    speechSynthesis.speak(u);
-  },
-  stop() { if (this.ok) speechSynthesis.cancel(); }
-};
-/* 소리로 읽기 좋게: 12/19 → 12월 19일, 07:00 → 7시 */
-const dateKo = s => String(s).replace(/(\d+)\/(\d+)/, '$1월 $2일');
-const timeKo = s => String(s).replace(/(\d+):00/g, (_, h) => +h + '시').replace(/(\d+):(\d+)/g, (_, h, m) => `${+h}시 ${+m}분`).replace('~', '부터 ');
-const jobSpeech = j => { const x = sidoBy(j.sido); return `${x ? x.s + ' ' : ''}${j.region}, ${j.t}. 일당 ${j.pay}원. ${dateKo(j.date)} 근무, ${timeKo(j.time)}. ${j.n}명 구해요.`; };
-
-/* 업체 평가: 일 끝난 뒤 '일당 받으셨나요' 답으로 계산 */
-const trustOf = co => { const t = (Store.db.trust || {})[co]; return t && t[1] ? { pct: Math.round(t[0] / t[1] * 100), n: t[1] } : null; };
 
 /* ----- 6. 화면 이동 (휴대폰 뒤로 가기가 앱 안에서 동작) ----- */
 /* 보통은 브라우저 기록(history)을 쓰고, 미리보기 창처럼 기록을 막는 곳에서는 앱 안 기록으로 바꿔서 동작 */
@@ -653,7 +540,7 @@ const Router = {
   last: '',
   render() {
     const moved = Nav.hash() !== this.last;
-    if (moved) { Say.stop(); this.last = Nav.hash(); }
+    if (moved) this.last = Nav.hash();
     const m = this.match(Nav.hash()) || this.match('#/');
     const out = m.r.view(m.p);
     if (out.redirect) return go(out.redirect, true);
@@ -682,7 +569,7 @@ const Layout = {
       : `<div class="hd"><button class="ib bk" data-act="back" aria-label="뒤로">${ico('back')}</button><h1>${esc(out.title || '')}</h1><span class="sp"></span>${bigBtn()}</div>`;
   },
   tabs(on) {
-    const t = [['home', '#/', '홈', 'home'], ['reg', '#/reg', '구인등록', 'doc'], ['jobs', '#/jobs', '일자리찾기', 'people'], ['region', '#/regions', '지역선택', 'pin'], ['more', '#/more', '마이페이지', 'user']];
+    const t = [['home', '#/', '홈', 'home'], ['reg', '#/reg', '사람 구해요', 'building'], ['seek', '#/seek', '일 구해요', 'bell'], ['more', '#/more', '마이', 'user']];
     $('tabs').innerHTML = `<div class="bar">${t.map(([k, h, l, i]) => `<a href="${h}" data-tab class="${on === k ? 'on' : ''}">${ico(i)}<span>${l}</span></a>`).join('')}</div>`;
   }
 };
@@ -690,43 +577,40 @@ const Layout = {
 /* ----- 8. 화면 ----- */
 const V = {};
 const jobCard = j => { const c = catOf(j.cat), x = sidoBy(j.sido);
-  const tr = trustOf(j.co);
-  return `<a class="jc" href="#/job/${j.id}"><div class="tp">${j.urgent ? '<span class="bdg r">급구</span>' : ''}${j.src === 'pub' ? '<span class="bdg pub">공공</span>' : ''}${tr && tr.n >= 5 ? `<span class="bdg g">지급 ${tr.pct}%</span>` : ''}<span class="bdg">${c.n}</span><span class="bdg b">${x ? esc(x.s) + ' ' : ''}${esc(j.region)}</span><span class="t">${esc(j.date)} 근무</span></div>
+  return `<a class="jc" href="#/job/${j.id}"><div class="tp">${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${c.n}</span><span class="bdg b">${x ? esc(x.s) + ' ' : ''}${esc(j.region)}</span><span class="t">${esc(j.date)} 근무</span></div>
     <h3>${esc(j.t)}</h3><div class="pay">${won(j.pay)} <small>일당</small></div>
     <div class="mt"><span>${ico('clock')}${esc(j.time)}</span><span>${ico('people')}${j.n}명</span><span>${ico('pin')}${esc(j.place)}</span></div></a>`; };
 /* 하단: 회사명과 임금 안내 한 줄만 (사업자 정보는 회사소개 화면에) */
 const foot = () => `<footer class="foot"><b>${esc(CONFIG.company.name)}</b>근로계약과 임금은 구인업체와 구직자가 직접 정합니다.</footer>`;
 
 /* 메인: 지역 선택 (시안 그대로 3칸) */
-/* 메인: 일 구해요 / 사람 구해요 · 전화 · 전체 보기 | 지역별 보기 */
-const HF = { mode: 'all', sido: '' };
+/* 메인: 일 구해요 / 사람 구해요 · 전화 · 전체 | 지역별 | 업종별 */
+const HF = { mode: 'all', sido: '', cat: '' };
 V.home = ({ mode } = {}) => { if (mode) HF.mode = mode;
-  const live = Store.live(), cnt = k => live.filter(j => j.sido === k).length, x = HF.sido ? sidoBy(HF.sido) : null;
-  const list = HF.mode === 'all' ? live : x ? live.filter(j => j.sido === x.k) : [];
-  return { title: HF.mode === 'all' ? '' : '지역별 보기', html: `<div class="pg">
+  const live = Store.live(), x = HF.sido ? sidoBy(HF.sido) : null, c = HF.cat ? catOf(HF.cat) : null;
+  const list = HF.mode === 'all' ? live : HF.mode === 'region' ? (x ? live.filter(j => j.sido === x.k) : []) : (c ? live.filter(j => j.cat === c.id) : []);
+  const tab = (k, l) => `<button data-act="hMode" data-k="${k}" class="${HF.mode === k ? 'on' : ''}">${l}</button>`;
+  const head = HF.mode === 'all' ? '전국' : HF.mode === 'region' ? (x && esc(x.s)) : (c && esc(c.n));
+  return { title: '', html: `<div class="pg">
   <div class="hero2">
     <a class="hc g" href="#/seek">${ico('bell')}<b>일 구해요</b><small>무료 · 맞는 일 문자로</small></a>
     <a class="hc b" href="#/reg">${ico('building')}<b>사람 구해요</b><small>직접 또는 전화로 등록</small></a>
   </div>
   <a class="callbar" href="tel:${CONFIG.dial}">${ico('phone')}<span><b>${CONFIG.phone}</b><small>상담원이 대신 등록해요</small></span><em>전화</em></a>
-  <div class="seg"><button data-act="hMode" data-k="all" class="${HF.mode === 'all' ? 'on' : ''}">전체 보기<em>${live.length}</em></button><button data-act="hMode" data-k="region" class="${HF.mode === 'region' ? 'on' : ''}">지역별 보기</button></div>
-  ${HF.mode === 'region' ? `<div class="sg">${SIDO.map(o => { const n = cnt(o.k); return `<button data-act="hSido" data-k="${o.k}" class="${o.k === HF.sido ? 'on' : n ? '' : 'z'}">${esc(o.s)}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>
-    ${x ? `<a class="allj" href="#/r/${x.k}">${ico('pin')}<b>${esc(x.s)} 페이지 · 구인·구직·지사</b>${ico('chev', 'chv')}</a>` : '<p class="pick">위에서 지역을 고르세요</p>'}` : ''}
-  ${HF.mode === 'all' || x ? `<div class="lh" style="margin-top:20px"><h3>${HF.mode === 'all' ? '전국' : esc(x.s)} 일자리 <em>${list.length}건</em></h3><a href="#/jobs">조건 검색</a></div>
-    <div class="jl">${list.map(jobCard).join('') || `<div class="emp">아직 공고가 없어요<br>구직 등록해 두면 생길 때 문자로 알려 드려요</div>`}</div>` : ''}
+  <div class="seg s3">${tab('all', `전체<em>${live.length}</em>`)}${tab('region', '지역별')}${tab('cat', '업종별')}</div>
+  ${HF.mode === 'region' ? `<div class="sg">${SIDO.map(o => { const n = live.filter(j => j.sido === o.k).length; return `<button data-act="hSido" data-k="${o.k}" class="${o.k === HF.sido ? 'on' : n ? '' : 'z'}">${esc(o.s)}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` : ''}
+  ${HF.mode === 'cat' ? `<div class="cg">${CATS.map(o => { const n = live.filter(j => j.cat === o.id).length; return `<a href="#/" data-act="hCat" data-k="${o.id}" class="${o.id === HF.cat ? 'on' : n ? '' : 'z'}">${ico(o.i)}${esc(o.n)}${n ? `<em>${n}</em>` : ''}</a>`; }).join('')}</div>` : ''}
+  ${head ? `<div class="lh" style="margin-top:20px"><h3>${head} 일자리 <em>${list.length}건</em></h3></div>
+    <div class="jl">${list.map(jobCard).join('') || `<div class="emp">아직 공고가 없어요<br>구직 등록해 두면 생길 때 문자로 알려 드려요</div>`}</div>`
+    : `<p class="pick">위에서 ${HF.mode === 'region' ? '지역' : '업종'}을 고르세요</p>`}
   ${foot()}
 </div>` }; };
 
 /* 위쪽 줄: 뒤로 · 선택한 지역 · 화면 이름 */
 const sbar = (x, label) => `<div class="sbar"><button class="ib bk" data-act="back" aria-label="뒤로">${ico('back')}</button><a class="chip" href="#/regions">${ico('pin')}${x ? esc(x.n) : '지역 선택'}</a><small>${label}</small></div>`;
 
-/* 등록 배너 두 장: big=구인등록 탭(크게), 아니면 지역 화면 위(반 크기 두 칸) */
-const regBanners = (x, big) => {
-  const to = '#/post' + (x ? '/' + x.k : '');
-  if (!big) return `<p class="ask">사람을 구하세요?</p><div class="rb2">
-    <a class="rb blue" href="${to}"><span class="bi">${ico('pen')}</span><h3>직접 등록</h3><p>앱에서 1~2분</p><span class="go">직접 입력${ico('chev')}</span></a>
-    <a class="rb red" href="tel:${CONFIG.dial}"><span class="bi">${ico('phone')}</span><h3>전화로 등록</h3><p>상담원이 대신 등록</p><span class="go">${ico('phone')}전화 걸기</span></a></div>`;
-  return `<a class="rb blue" href="${to}"><span class="bi">${ico('pen')}</span><span class="tg">1~2분이면 끝</span>
+/* 등록 배너 두 장: 직접 등록 / 전화로 등록 */
+const regBanners = () => `<a class="rb blue" href="#/post"><span class="bi">${ico('pen')}</span><span class="tg">1~2분이면 끝</span>
       <h3>직접 등록</h3><p>앱에서 공고를 바로 입력해요</p>
       <ul><li>${ico('check')}원하는 시간에 언제든 등록</li><li>${ico('check')}등록 즉시 맞는 사람에게 문자</li></ul>
       <span class="go">직접 입력하기${ico('chev')}</span></a>
@@ -734,73 +618,26 @@ const regBanners = (x, big) => {
       <h3>전화로 등록</h3><p>상담원이 받아 적고 대신 올려요</p>
       <ul><li>${ico('check')}입력이 어려우면 전화 한 통</li><li>${ico('check')}평일·주말 상담 가능</li></ul>
       <span class="go">${ico('phone')}${CONFIG.phone} 전화 걸기</span></a>`;
-};
 
 /* 구인등록 탭: 등록 방법 두 가지 (크게) */
 V.choice = () => ({ title: '구인 등록', html: `<div class="pg">
-    ${sbar(null, '구인 등록')}
-    <h2 class="ttl">어떻게 등록할까요?</h2>
+    <h2 class="ttl" style="margin-top:8px">어떻게 등록할까요?</h2>
     <p class="tsub">편한 방법을 고르세요. 둘 다 바로 알림이 나가요.</p>
-    ${regBanners(null, true)}
+    ${regBanners()}
     <p class="cnote">구직자는 무료 · 구인 공고 등록만 유료예요</p>
-    <a class="sub-l" href="#/ai">AI 상담원과 말로 등록해 보기 (체험)${ico('chev')}</a>
   </div>` });
 
-/* 지역을 누르면: 위에는 등록 배너 두 칸(구인업체), 아래에는 그 지역 일자리(구직자) */
-const AF = { sido: '', cat: 'all' };
-V.area = ({ sido }) => {
-  const x = sidoBy(sido); if (!x) return { redirect: '#/' };
-  if (AF.sido !== x.k) { AF.sido = x.k; AF.cat = 'all'; }
-  const all = Store.live().filter(j => j.sido === x.k);
-  const l = AF.cat === 'all' ? all : all.filter(j => j.cat === AF.cat);
-  const cats = CATS.filter(c => all.some(j => j.cat === c.id));
-  return { title: x.n, html: `<div class="pg">
-    ${sbar(x, '지역 일자리')}
-    <h2 class="ttl">${esc(x.n)}</h2>
-    ${regBanners(x)}
-    <div class="skc"><h3>일 구하세요? 구직 등록 (무료)</h3><p>${esc(x.s)}에 맞는 일이 생기면 문자로 알려 드려요</p>
-      <div class="btns"><a class="btn w" href="#/seek/${x.k}">${ico('pen')}직접 등록</a><a class="btn o" href="tel:${CONFIG.dial}">${ico('phone')}전화로</a></div></div>
-    ${CONFIG.branchOpen.includes(x.k) ? `<div class="vac on">${ico('building')}<b>현장119 ${esc(x.s)} 지사 운영 중</b></div>`
-      : `<a class="vac" href="#/branch/${x.k}">${ico('building')}<b>${esc(x.s)} 지사장 모집 · 가맹비 0원</b><em>공석</em></a>`}
-    <div class="lh"><h3>${esc(x.s)} 일자리 <em>${all.length}건</em></h3><a href="#/jobs" data-act="jSido" data-k="all" data-go="1">전국 보기</a></div>
-    ${all.length ? `<div class="pills">${[['all', '전체']].concat(cats.map(c => [c.id, c.n])).map(([v, n]) => `<button data-act="aCat" data-k="${v}" class="${AF.cat === v ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
-    <div class="jl" style="margin-top:12px">${l.map(jobCard).join('') || `<div class="emp">아직 ${esc(x.s)} 공고가 없어요<br>알림을 걸어 두면 생길 때 문자로 알려 드려요</div>`}</div>
-  </div>` };
-};
-
-const JF = { cat: 'all', sido: 'all' };
-V.jobs = ({ cat }) => {
-  if (cat) JF.cat = cat;
-  let l = Store.live();
-  if (JF.cat !== 'all') l = l.filter(j => j.cat === JF.cat);
-  if (JF.sido !== 'all') l = l.filter(j => j.sido === JF.sido);
-  const used = SIDO.filter(x => Store.live().some(j => j.sido === x.k));
-  return { title: '일자리 찾기', html: `<div class="pg">
-    <h2 class="vt">일자리 찾기</h2>
-    <a class="allj sk" href="#/seek" style="margin:4px 0 10px">${ico('bell')}<b>맞는 일 생기면 문자 받기 (무료 구직 등록)</b>${ico('chev', 'chv')}</a>
-    <div class="pills" style="margin-top:8px">${[['all', '전국']].concat(used.map(x => [x.k, x.s])).map(([v, n]) => `<button data-act="jSido" data-k="${v}" class="${JF.sido === v ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="pills" style="margin-top:8px">${[['all', '전체 직종']].concat(CATS.map(c => [c.id, c.n])).map(([v, n]) => `<button data-act="jCat" data-k="${v}" class="${JF.cat === v ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <p class="note" style="margin:14px 0 10px">${l.length}건 · 급구가 먼저 나와요</p>
-    <div class="jl">${l.map(jobCard).join('') || '<div class="emp">조건에 맞는 일자리가 아직 없어요<br>알림을 걸어 두면 생길 때 알려 드려요</div>'}</div>
-    <a class="tel" href="tel:${CONFIG.dial}" style="margin-top:16px">${ico('phone')}<span><b>${CONFIG.phone} 전화로 알림 등록</b><small>무료 · 맞는 일이 생기면 문자로</small></span></a>
-  </div>` };
-};
-
 V.job = ({ id }) => {
-  const j = Store.job(id); if (!j) return { redirect: '#/jobs' };
+  const j = Store.job(id); if (!j) return { redirect: '#/' };
   const c = catOf(j.cat);
   if (Store.db.me && !Store.db.read.includes(j.id)) { Store.db.read.push(j.id); Store.save(); }
   return { title: c.n, html: `<div class="pg jd">
     <div style="display:flex;gap:6px;margin-top:6px">${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${c.n}</span><span class="bdg b">${esc(j.region)}</span></div>
     <h1>${esc(j.t)}</h1><div class="pay">${won(j.pay)} <small>일당</small></div>
-    <div class="kv"><div><small>근무일</small><b>${esc(j.date)}</b></div><div><small>시간</small><b>${esc(j.time)}</b></div><div><small>인원</small><b>${j.n}명</b></div><div><small>장소</small><b>${esc(j.place)}</b></div>${j.pm ? `<div><small>지급</small><b>${esc(j.pm)}</b></div>` : ''}<div><small>업체</small><b>${esc(j.co)}</b></div><div><small>안내</small><b>${esc(j.memo)}</b></div></div>
-    <button class="say" data-act="say" data-id="${j.id}">${ico('sound')}이 공고 소리로 듣기</button>
-    ${(() => { const tr = trustOf(j.co); return tr ? `<div class="trust">${ico('shield')}<span><b>일당 정상 지급 ${tr.pct}%</b><small>일한 분들 답변 ${tr.n}건 · 일 끝난 뒤 문자로 확인</small></span></div>`
-      : `<div class="trust new">${ico('shield')}<span><b>새 업체예요</b><small>아직 일한 분들 답변이 없어요</small></span></div>`; })()}
-    ${j.src === 'pub' ? '<p class="note" style="margin-top:12px">공공 채용정보예요. 오픈 때 고용24 공공데이터와 연결되며, 지금은 시연용 예시예요.</p>' : ''}
-    <p class="note" style="margin-top:12px">안심번호로 연결돼 서로 개인 번호가 보이지 않아요. 근무 조건과 임금은 통화로 꼭 확인하세요. 현장119는 정보를 알려 드리며 근로계약에 관여하지 않아요.</p>
-    <a class="sub-l" href="#/check/${j.id}">일 끝나고 받는 확인 문자 (체험)${ico('chev')}</a>
-  </div>`, bar: `<a class="btn gry" href="${Store.db.me ? '#/alerts' : '#/seek/' + j.sido}">${ico('bell')}${Store.db.me ? '알림' : '구직 등록'}</a><button class="btn red" data-act="call" data-id="${j.id}">${ico('phone')}전화하기</button>` };
+    <div class="kv"><div><small>근무일</small><b>${esc(j.date)}</b></div><div><small>시간</small><b>${esc(j.time)}</b></div><div><small>인원</small><b>${j.n}명</b></div><div><small>장소</small><b>${esc(j.place)}</b></div>${j.lic ? `<div><small>필요 면허</small><b>${esc(j.lic)}</b></div>` : ''}${j.pm ? `<div><small>지급</small><b>${esc(j.pm)}</b></div>` : ''}<div><small>업체</small><b>${esc(j.co)}</b></div><div><small>안내</small><b>${esc(j.memo)}</b></div></div>
+    <p class="note" style="margin-top:16px">근무 조건과 임금은 업체와 통화로 꼭 확인하세요. 현장119는 정보를 알려 드리며 근로계약에 관여하지 않아요.</p>
+    <button class="rep" data-act="report" data-id="${j.id}">허위·불법 공고 신고</button>
+  </div>`, bar: `<a class="btn gry" href="${Store.db.me ? '#/alerts' : '#/seek/' + j.sido}">${ico('bell')}${Store.db.me ? '알림' : '구직 등록'}</a><a class="btn red" href="tel:${esc(j.tel)}">${ico('phone')}전화하기</a>` };
 };
 
 /* 선택 버튼 묶음 (하나 또는 여러 개) */
@@ -815,6 +652,7 @@ V.seek = ({ sido } = {}) => { const me = Store.db.me || {};
   const k = sido || (me.sidos && me.sidos[0]) || sidoOf((me.regions || [])[0]) || 'seoul';
   const picked = (me.regions || []).filter(r => sidoOf(r) === k).concat((me.sidos || []).includes(k) ? ['*'] : []);
   return { title: '구직 등록 (무료)', html: `<div class="pg">
+    <h2 class="vt">일 구해요 <small style="font-size:15px;color:var(--green)">무료</small></h2>
     <a class="tel" href="tel:${CONFIG.dial}">${ico('phone')}<span><b>전화로 구직 등록 ${CONFIG.phone}</b><small>하고 싶은 일과 동네만 말씀하세요</small></span></a>
     <form class="frm" data-form="seek" style="margin-top:22px" novalidate>
       <label class="fl"><b>이름<em>*</em></b><input name="n" maxlength="10" value="${esc(me.n || '')}" autocomplete="name"></label>
@@ -843,7 +681,8 @@ V.post = ({ sido }) => {
   <p class="tsub">등록하면 맞는 구직자에게 바로 문자가 가요.</p>
   <form class="frm" data-form="post" style="margin-top:14px;gap:12px" novalidate>
     <section class="fsec"><h3><i>1</i>어떤 일인가요?</h3>
-      <div class="fl"><b>업종<em>*</em></b>${opts('cat', CATS.map(c => [c.id, c.n])).replace('class="ops"', 'class="ops g4"')}</div>
+      <div class="fl"><b>업종<em>*</em></b>${opts('cat', CATS.map(c => [c.id, c.n])).replace('class="ops"', 'class="ops g3"')}</div>
+      <div class="fl" id="lic" hidden><b>필요 면허<em>*</em></b>${opts('lic', pairs(LICENSES)).replace('class="ops"', 'class="ops g3"')}</div>
       <label class="fl"><b>공고 제목<em>*</em></b><input name="t" maxlength="24" placeholder="예) 아파트 신축현장 보통인부"></label>
       <div class="fl"><b>필요 인원<em>*</em></b><div class="stp"><button type="button" data-act="step" data-d="-1" aria-label="한 명 줄이기">−</button><input name="n" type="number" inputmode="numeric" value="1" min="1" max="99"><span>명</span><button type="button" data-act="step" data-d="1" aria-label="한 명 늘리기">+</button></div></div>
     </section>
@@ -858,7 +697,6 @@ V.post = ({ sido }) => {
       <div class="fl"><b>지급 방식<em>*</em></b>${opts('pm', pairs(['당일 지급', '주급', '월급']), '당일 지급').replace('class="ops"', 'class="ops g3"')}</div>
       <label class="fl"><b>업체명<em>*</em></b><input name="co" maxlength="20" placeholder="예) ○○건설"></label>
       <label class="fl"><b>담당자 연락처<em>*</em></b><input name="tel" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000"></label>
-      <label class="fl"><b>지사 추천코드<small>있으면 적어 주세요</small></b><input name="ref" maxlength="12" placeholder="예) HJ-SEOUL" style="text-transform:uppercase"></label>
       <label class="fl"><b>하는 일·준비물</b><textarea name="memo" maxlength="100" placeholder="예) 자재 운반, 안전화 지참, 점심 제공"></textarea></label>
     </section>
     <label class="ck"><input type="checkbox" name="agree" value="1">허위 공고 금지와 이용약관에 동의해요. 최저임금 등 근로기준을 지킵니다.</label>
@@ -887,8 +725,7 @@ V.posted = ({ id }) => { const j = Store.job(id); if (!j) return { redirect: '#/
   return { title: '등록 완료', html: `<div class="pg"><div class="done"><span class="ck2">${ico('check')}</span><h2>일자리를 등록했어요</h2><p>조건이 맞는 구직자에게<br>지금 문자 알림을 보냈어요.</p></div>
     <div class="stat"><div><b>${n}명</b><small>알림 받은 구직자</small></div><div><b>7일</b><small>게시 기간</small></div></div>
     <p class="note" style="margin-top:14px;text-align:center">구직자가 ${esc(j.tel)}로 직접 전화드려요.</p>
-    <button class="btn navy full" style="margin-top:20px" data-act="again" data-id="${j.id}">${ico('reset')}내일도 똑같이 올리기</button>
-    <div class="btns" style="margin-top:8px"><a class="btn gry" href="#/mine" data-replace>내 공고 보기</a><a class="btn dark" href="#/" data-replace>홈으로</a></div></div>` }; };
+    <div class="btns" style="margin-top:20px"><a class="btn gry" href="#/mine" data-replace>내 공고 보기</a><a class="btn dark" href="#/" data-replace>홈으로</a></div></div>` }; };
 
 V.seeked = () => { const me = Store.db.me; if (!me) return { redirect: '#/seek' }; const n = Match.jobsFor(me).length;
   return { title: '등록 완료', html: `<div class="pg"><div class="done"><span class="ck2">${ico('check')}</span><h2>${esc(me.n)}님, 등록됐어요</h2><p>맞는 일이 생기면 ${esc(me.tel)}로<br>${me.when === WHENS[1] ? '바로' : '매일 새벽 6시에'} 문자로 알려 드려요.</p></div>
@@ -904,195 +741,32 @@ V.alerts = () => { const me = Store.db.me;
     <div style="margin-top:8px">${l.map(j => `<a class="al${Store.db.read.includes(j.id) ? '' : ' new'}" href="#/job/${j.id}"><span class="dot">${ico(catOf(j.cat).i)}</span><span class="tx"><b>${esc(j.t)}</b><small>${won(j.pay)} · ${esc(j.region)} · ${esc(j.date)}</small></span></a>`).join('') || '<div class="emp">아직 맞는 일자리가 없어요<br>생기면 바로 알려 드릴게요</div>'}</div>
   </div>` }; };
 
-V.more = () => ({ title: '마이페이지', html: `<div class="pg">
-  <h2 class="vt">마이페이지</h2>
-  <div class="menu"><h3>이용하기</h3>
-    <a href="tel:${CONFIG.dial}">${ico('phone')}전화로 등록 ${CONFIG.phone}${ico('chev', 'chv')}</a>
-    <a href="#/seek">${ico('user')}구직 등록 · 일자리 알림 (무료)${ico('chev', 'chv')}</a>
-    <a href="#/alerts">${ico('bell')}내 알림${ico('chev', 'chv')}</a>
-    <a href="#/mine">${ico('doc')}내가 올린 공고 · 또 올리기${ico('chev', 'chv')}</a>
-    <a href="#/price">${ico('won')}요금 안내${ico('chev', 'chv')}</a>
+V.more = () => ({ title: '마이', html: `<div class="pg">
+  <h2 class="vt">마이</h2>
+  <div class="menu"><h3>내 것</h3>
+    <a href="#/mine">${ico('doc')}내가 올린 공고 · 마감하기${ico('chev', 'chv')}</a>
+    <a href="#/seek">${ico('user')}내 구직 등록 · 알림 조건${ico('chev', 'chv')}</a>
+    <a href="#/alerts">${ico('bell')}나에게 온 알림${ico('chev', 'chv')}</a>
     <button data-act="big">${ico('search')}큰 글씨 ${document.documentElement.classList.contains('big') ? '끄기' : '켜기'}${ico('chev', 'chv')}</button></div>
-  <div class="menu"><h3>체험하기</h3>
-    <a href="#/ai">${ico('head')}AI 상담원 (말로 등록)${ico('chev', 'chv')}</a>
-    <a href="#/ars">${ico('sound')}전화로 듣는 일자리 (ARS)${ico('chev', 'chv')}</a></div>
-  <div class="menu"><h3>함께 키우기</h3>
-    <button data-act="share">${ico('send')}동료에게 현장119 알려 주기${ico('chev', 'chv')}</button>
-    <a href="#/flyer">${ico('doc')}홍보 전단 인쇄하기${ico('chev', 'chv')}</a>
-    <a href="#/branch">${ico('map')}전국 지사 모집 (인력사무소 환영)${ico('chev', 'chv')}</a></div>
   <div class="menu"><h3>회사</h3>
-    <a href="#/about">${ico('building')}회사소개 · ${esc(CONFIG.company.name)}${ico('chev', 'chv')}</a>
+    <a href="#/about">${ico('building')}회사소개 · 지사 모집${ico('chev', 'chv')}</a>
     <a href="#/legal/terms">${ico('doc')}이용약관${ico('chev', 'chv')}</a>
     <a href="#/legal/privacy">${ico('shield')}개인정보처리방침${ico('chev', 'chv')}</a></div>
   <div class="menu"><h3>운영</h3>
     <a href="#/admin">${ico('head')}상담원 화면 (콜센터)${ico('chev', 'chv')}</a>
-    <a href="#/partner">${ico('building')}지사장 화면 (체험)${ico('chev', 'chv')}</a>
     <button data-act="reset">${ico('reset')}시연 데이터 처음으로${ico('chev', 'chv')}</button></div>
   ${foot()}
 </div>` });
 
-/* 지사장 화면 (체험): 자기 지역 결제·정산 예정액만 보임. 실제는 지사장 로그인 + 서버 정산 */
-const PT = { sido: 'seoul' };
-V.partner = () => { const x = sidoBy(PT.sido), sh = CONFIG.share, code = 'HJ-' + x.k.toUpperCase().replace('_', '');
-  const od = Store.db.orders.filter(o => (Store.job(o.job) || {}).sido === x.k), sum = od.reduce((a, o) => a + o.amt, 0);
-  const cut = o => Math.round(o.amt * (o.ref ? sh.ref : sh.base)), pay = od.reduce((a, o) => a + cut(o), 0);
-  const seekers = Store.db.seekers.concat(Store.db.me ? [Store.db.me] : []).filter(s => s.regions.some(r => sidoOf(r) === x.k) || (s.sidos || []).includes(x.k)).length;
-  const live = Store.live().filter(j => j.sido === x.k).length;
-  return { title: '지사장 화면 (체험)', html: `<div class="pg">
-    <div class="pt-top">${ico('building')}<span>체험용 · 지역을 바꿔 보세요</span><select data-pt aria-label="지역">${SIDO.map(o => `<option value="${o.k}"${o.k === x.k ? ' selected' : ''}>${o.s}</option>`).join('')}</select></div>
-    <h2 class="pt-h">현장119 ${esc(x.s)} 지사</h2>
-    <p class="pt-c">추천코드 <b>${code}</b><button class="btn gry sm" style="margin-left:auto" data-act="shareRef">${ico('send')}코드 보내기</button></p>
-    <div class="kp">
-      <div><small>이번 달 결제</small><b>${od.length}건</b></div>
-      <div><small>결제 금액</small><b>${won(sum)}</b></div>
-      <div class="hi"><small>${sh.day}일 정산 예정</small><b>${won(pay)}</b></div>
-      <div><small>게시 중 · 구직자</small><b>${live}건 · ${seekers}명</b></div>
-    </div>
-    <div class="rule">배분: 지역 결제의 <b>${sh.base * 100}%</b>, 지사 추천코드로 들어온 업체는 <b>${sh.ref * 100}%</b> · 매달 <b>${sh.day}일</b> 지사 계좌로 자동 정산 (지사는 수수료 세금계산서 발행)</div>
-    <div class="sec-h"><h2>결제 내역</h2></div>
-    ${od.map(o => { const j = Store.job(o.job), d = new Date(o.at); return `<div class="od"><span class="tx"><b>${esc(j.t)}</b><small>${d.getMonth() + 1}/${d.getDate()} · ${esc(j.region)}${o.ref ? ' · <span style="color:#c2410c;font-weight:800">지사 추천</span>' : ''}</small></span><span class="am"><b>+${won(cut(o))}</b><small>결제 ${won(o.amt)}</small></span></div>`; }).join('') || '<div class="emp">이번 달 이 지역 결제가 아직 없어요</div>'}
-    <p class="note" style="margin-top:14px">실제 서비스에서는 지사장 아이디로 들어와 자기 지역만 봐요. 결제는 본사로 모이고, 결제대행사 지급대행으로 지사 몫이 자동으로 나가요.</p>
-  </div>` }; };
-
-/* 내가 올린 공고: 연결된 전화 수 · 알림 수 · 또 올리기 */
+/* 내가 올린 공고: 사람 다 구하면 [마감] */
 V.mine = () => { const l = Store.db.mine.map(id => Store.job(id)).filter(Boolean);
+  const st = j => j.st === 'live' ? '<span class="bdg g">게시 중</span>' : j.st === 'closed' ? '<span class="bdg">마감</span>' : '<span class="bdg">결제 전</span>';
   return { title: '내가 올린 공고', html: `<div class="pg">
-    ${l.map(j => `<div class="mj"><div class="tp" style="display:flex;gap:6px;flex-wrap:wrap">${j.st === 'live' ? '<span class="bdg g">게시 중</span>' : '<span class="bdg">결제 전</span>'}<span class="bdg">${catOf(j.cat).n}</span><span class="bdg b">${esc(j.region)}</span></div>
-      <h3 style="margin-top:8px">${esc(j.t)}</h3>
-      <div class="nb"><div><b>${j.calls || 0}통</b><small>전화 연결</small></div><div><b>${Match.seekersFor(j).length}명</b><small>알림 받은 분</small></div><div><b>${esc(j.date)}</b><small>근무일</small></div></div>
-      <div class="btns"><a class="btn gry" href="#/job/${j.id}">공고 보기</a><button class="btn navy" data-act="again" data-id="${j.id}">또 올리기</button></div></div>`).join('')
+    ${l.map(j => `<div class="mj"><div style="display:flex;gap:6px;flex-wrap:wrap">${st(j)}<span class="bdg">${catOf(j.cat).n}</span><span class="bdg b">${esc(j.region)}</span></div>
+      <h3 style="margin-top:8px;font-size:17px;font-weight:800">${esc(j.t)}</h3>
+      <div class="btns" style="margin-top:10px"><a class="btn gry" href="#/job/${j.id}">공고 보기</a>${j.st === 'live' ? `<button class="btn dark" data-act="close" data-id="${j.id}">마감하기</button>` : ''}</div></div>`).join('')
       || `<div class="emp">아직 올린 공고가 없어요</div><a class="btn navy full" href="#/reg">사람 구하기</a>`}
-    <p class="note" style="margin-top:14px">매일 같은 사람을 구하시면 '또 올리기'를 누르세요. 날짜만 내일로 바뀌어 바로 올라가요. 전화로 "어제처럼 또"라고 하셔도 돼요.</p>
-  </div>` }; };
-
-/* 체험: 전화로 듣는 일자리 (ARS). 실제 개통 뒤에는 1544-1919에 걸면 똑같이 안내 */
-const ORD = ['첫 번', '두 번', '세 번', '네 번', '다섯 번', '여섯 번', '일곱 번', '여덟 번', '아홉 번', '열 번'];
-const ARS_RG = [['1', 'seoul', '서울'], ['2', 'gg_s', '경기 남부'], ['3', 'gg_n', '경기 북부'], ['4', 'incheon', '인천'], ['0', 'all', '전국 전체']];
-const ARS = {
-  st: 'off', list: [], i: 0,
-  menu: '현장119입니다. 오늘 일자리를 들으시려면 1번, 일자리 문자 알림 등록은 2번, 사람을 구하는 업체는 3번을 눌러 주세요.',
-  cap(t) { const c = $('ars-cap'); if (c) c.textContent = t; },
-  talk(t, done) { this.cap(t); Say.say(t, done); },
-  start() { this.st = 'menu'; $('phn').classList.add('on'); $('ars-st').textContent = '통화 중'; this.talk(this.menu); },
-  end() { this.st = 'off'; Say.stop(); const p = $('phn'); if (p) { p.classList.remove('on'); $('ars-st').textContent = '대기'; } this.cap('통화 버튼을 누르면 안내가 시작돼요.'); },
-  read() { const j = this.list[this.i]; this.talk(`${ORD[this.i] || this.i + 1 + '번'}째 일자리. ${jobSpeech(j)} 이 업체와 통화는 1번, 다음 일자리는 2번, 다시 듣기 3번, 처음으로는 별표를 눌러 주세요.`); },
-  dial(tel, t) { this.talk(t, () => { location.href = 'tel:' + tel; }); },
-  press(k) {
-    if (this.st === 'off') return this.cap('먼저 아래 초록색 통화 버튼을 눌러 주세요.');
-    if (this.st === 'menu') {
-      if (k === '1') { this.st = 'rg'; return this.talk('지역을 골라 주세요. ' + ARS_RG.map(([n, , l]) => `${l}, ${n}번`).join('. ') + '.'); }
-      if (k === '2' || k === '3') return this.dial(CONFIG.dial, '상담원에게 연결합니다. 하고 싶은 일과 동네를 말씀해 주세요.');
-      return this.talk(this.menu);
-    }
-    if (this.st === 'rg') {
-      const r = ARS_RG.find(x => x[0] === k); if (!r) return this.talk('없는 번호예요. 다시 눌러 주세요.');
-      this.list = Store.live().filter(j => r[1] === 'all' || j.sido === r[1]); this.i = 0;
-      if (!this.list.length) return this.talk(`지금 ${r[2]} 일자리가 없어요. 다른 지역 번호를 눌러 주세요.`);
-      this.st = 'list'; return this.talk(`${r[2]} 일자리 ${this.list.length}건이 있어요.`, () => this.read());
-    }
-    if (this.st === 'list') {
-      if (k === '1') { const j = this.list[this.i]; j.calls = (j.calls || 0) + 1; Store.save(); return this.dial(j.tel, '안심번호로 업체에 연결합니다.'); }
-      if (k === '2') { this.i += 1; if (this.i >= this.list.length) { this.st = 'menu'; return this.talk('마지막 일자리였어요. 처음으로 돌아갑니다. ' + this.menu); } return this.read(); }
-      if (k === '3') return this.read();
-      if (k === '*') { this.st = 'menu'; return this.talk(this.menu); }
-      return this.talk('1번 통화, 2번 다음, 3번 다시 듣기, 별표는 처음으로예요.');
-    }
-  }
-};
-V.ars = () => ({ title: 'ARS 일자리 듣기', html: `<div class="pg">
-  <div class="phn" id="phn"><div class="st"><i></i><span id="ars-st">대기</span> · 현장119 자동 안내</div><div class="num">${CONFIG.phone}</div>
-    <div class="cap" id="ars-cap">통화 버튼을 누르면 안내가 시작돼요.</div>
-    <div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map(k => `<button data-act="key" data-k="${k}">${k}</button>`).join('')}</div>
-    <div class="bt"><button class="btn green" data-act="arsOn">${ico('phone')}통화 시작</button></div></div>
-  <button class="btn gry full" style="margin-top:10px" data-act="arsOff">끊기</button>
-  <p class="note" style="margin-top:14px">앱을 못 쓰시는 분도 ${CONFIG.phone}에 전화만 걸면 오늘 일자리를 소리로 듣고, 번호 하나로 업체와 바로 통화해요. 이 화면은 그 안내를 미리 들어 보는 체험이에요. 휴대폰 소리를 켜 주세요.</p>
-</div>`, after: () => ARS.end() });
-
-/* 체험: AI 상담원 — 질문에 버튼으로 답하면 받아 적어 등록 (개통 뒤에는 전화 목소리로 똑같이) */
-const AI = {
-  path: '', d: {}, steps: [], at: 0,
-  flows: { post: ['sido', 'gu', 'cat', 'n', 'pay', 'date', 'tel', 'ok'], seek: ['cat', 'sido', 'gu', 'name', 'tel', 'ok'] },
-  q(k) { const d = this.d, x = sidoBy(d.sido), post = this.path === 'post';
-    if (k === 'sido') return { t: post ? '어느 지역에서 일할 사람을 구하세요?' : '어느 지역에서 일하고 싶으세요?', o: SIDO.map(o => [o.k, o.s]) };
-    if (k === 'gu') { if (!x.gu) return post ? { t: `${x.s} 어느 시·군·구인가요?`, in: 'text', ph: '예) ' + x.ex } : null;
-      return { t: '어느 구·시인가요?', o: (post ? [] : [['*', x.s + ' 전체']]).concat(x.gu.map(g => [g, g])) }; }
-    if (k === 'cat') return { t: post ? '어떤 일인가요?' : '어떤 일을 하고 싶으세요?', o: CATS.map(c => [c.id, c.n]) };
-    if (k === 'n') return { t: '몇 명 필요하세요?', o: [1, 2, 3, 5, 10].map(n => [n, n + '명']), w2: 0 };
-    if (k === 'pay') return { t: '일당은 얼마인가요?', o: [100000, 120000, 150000, 180000, 200000, 250000].map(n => [n, n / 10000 + '만 원']) };
-    if (k === 'date') return { t: '언제 일하나요?', o: [[0, '오늘'], [1, '내일'], [2, '모레']] };
-    if (k === 'name') return { t: '성함을 알려 주세요.', in: 'text', ph: '예) 홍길동' };
-    if (k === 'tel') return { t: post ? '구직자가 전화할 번호를 알려 주세요.' : '알림 문자를 받을 휴대폰 번호를 알려 주세요.', in: 'tel', ph: '010-0000-0000' };
-    if (k === 'ok') return { t: this.sum() + ' 이대로 등록할까요?', o: [['y', '네, 등록해 주세요'], ['n', '처음부터 다시']], w2: 1 };
-  },
-  sum() { const d = this.d, x = sidoBy(d.sido), c = catOf(d.cat), where = `${x.s} ${d.gu === '*' ? '전체' : d.gu || ''}`.trim();
-    return this.path === 'post' ? `정리해 볼게요. ${where}, ${c.n} ${d.n}명, 일당 ${d.pay / 10000}만 원, ${['오늘', '내일', '모레'][d.date]} 근무, 연락처 ${d.tel}.`
-      : `정리해 볼게요. ${d.name}님, ${where}에서 ${c.n} 일, 연락처 ${d.tel}. 맞는 일이 생기면 문자로 알려 드려요.`; },
-  bot(t) { const l = $('ai-log'); if (!l) return; l.insertAdjacentHTML('beforeend', `<p class="bot"><b>AI 상담원</b>${esc(t)}</p>`); Say.say(t); this.scroll(); },
-  me(t) { $('ai-log').insertAdjacentHTML('beforeend', `<p class="me">${esc(t)}</p>`); },
-  scroll() { requestAnimationFrame(() => { const v = $('view'); v.scrollTop = v.scrollHeight; }); },
-  ans(h) { $('ai-ans').innerHTML = h; this.scroll(); },
-  begin() { this.path = ''; this.d = {}; this.at = 0; $('ai-log').innerHTML = '';
-    this.bot('안녕하세요, 현장119 AI 상담원입니다. 사람을 구하세요, 일을 구하세요?');
-    this.ans(`<div class="ops w2"><button data-act="aiPath" data-v="post">사람 구해요</button><button data-act="aiPath" data-v="seek">일 구해요</button></div>`); },
-  choose(p, label) { this.path = p; this.steps = this.flows[p]; this.at = 0; this.me(label); this.next(); },
-  next() { const k = this.steps[this.at]; const q = this.q(k); if (!q) { this.at += 1; return this.next(); }
-    this.bot(q.t);
-    if (q.in) return this.ans(`<form class="ai-in" data-form="aiIn"><input name="v" ${q.in === 'tel' ? 'type="tel" inputmode="tel" maxlength="13"' : 'maxlength="12"'} placeholder="${q.ph}"><button class="btn navy">확인</button></form>`);
-    this.ans(`<div class="ops${q.w2 ? ' w2' : ''}">${q.o.map(([v, l]) => `<button data-act="aiA" data-v="${v}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>`); },
-  put(v, label) { const k = this.steps[this.at];
-    if (k === 'ok') { this.me(label); return v === 'y' ? this.save() : this.begin(); }
-    this.d[k] = k === 'n' || k === 'pay' || k === 'date' ? +v : v; this.me(label); this.at += 1; this.next(); },
-  save() { const d = this.d, now = Date.now();
-    if (this.path === 'post') { const c = catOf(d.cat), t = new Date(now + d.date * 864e5);
-      const j = { id: Store.id('j'), st: 'pay', sido: d.sido, cat: d.cat, t: `${d.gu} ${c.n} ${d.n}명 구해요`, co: 'AI 상담원 접수', region: d.gu, place: d.gu, date: `${t.getMonth() + 1}/${t.getDate()}`, time: '통화로 확인', pay: d.pay, pm: '당일 지급', n: d.n, urgent: 0, tel: d.tel, memo: 'AI 상담원이 전화로 받아 적은 공고', at: now };
-      Store.db.jobs.unshift(j); Store.db.mine.unshift(j.id); Store.save(); PAY.plan = 'one'; PAY.urgent = false;
-      return this.bot('등록할게요. 결제 화면으로 넘어갑니다.'), setTimeout(() => go('#/pay/' + j.id), 1200); }
-    const all = d.gu === '*' || !d.gu;
-    Store.db.me = { id: 'me', n: d.name, tel: d.tel, age: '', cats: [d.cat], regions: all ? [] : [d.gu], sidos: all ? [d.sido] : [], days: [], pay: '상관없음', when: WHENS[0], src: 'ai', at: now };
-    Store.save(); this.bot('등록했어요. 매일 새벽 6시에 맞는 일자리를 문자로 보내 드릴게요.'); setTimeout(() => go('#/seeked'), 1400); }
-};
-V.ai = () => ({ title: 'AI 상담원 체험', html: `<div class="pg">
-  <div class="ai-top"><span>전화로 말하듯 버튼을 누르세요</span><button data-act="aiSound">${Say.on ? '소리 끄기' : '소리 켜기'}</button></div>
-  <div class="ai-log" id="ai-log"></div>
-  <div class="ai-ans" id="ai-ans"><button class="btn navy full" data-act="aiGo">${ico('head')}상담 시작하기</button></div>
-  <p class="note" style="margin-top:16px">개통 뒤에는 ${CONFIG.phone}로 전화하면 AI 상담원이 똑같이 묻고 받아 적어 24시간 등록해요. 못 알아들은 전화만 사람 상담원이 받아요.</p>
-</div>` });
-
-/* 일 끝나고 받는 확인 문자 (체험): 답이 쌓여 업체 '일당 정상 지급 %'가 됨 */
-const CK = { id: '', step: 0 };
-V.check = ({ id }) => { const j = Store.job(id); if (!j) return { redirect: '#/' };
-  if (CK.id !== id) { CK.id = id; CK.step = 0; }
-  const q = [
-    [`${esc(j.co)}<br>${esc(j.t)}`, `${esc(j.date)} 일하셨나요?`, [['ckWork', '일했어요'], ['ckNo', '못 갔어요']]],
-    ['일당은 받으셨나요?', '답은 업체 평가에만 쓰이고 이름은 안 나가요', [['ckPaid', '받았어요'], ['ckUnpaid', '못 받았어요']]]
-  ];
-  if (CK.step === 2) return { title: '확인 문자', html: `<div class="pg"><div class="done"><span class="ck2">${ico('check')}</span><h2>답해 주셔서 고마워요</h2><p>다음 분들이 믿고 일할 수 있게<br>업체 평가에 반영했어요.</p></div><a class="btn gry full" href="#/job/${j.id}" data-replace>공고로 돌아가기</a></div>` };
-  if (CK.step === 3) return { title: '확인 문자', html: `<div class="pg"><div class="ckq"><h2>일당을 못 받으셨군요</h2><p>업체 평가에 반영했어요. 임금을 못 받으면<br>고용노동부 고객상담센터에서 도와줘요.</p>
-    <a class="btn red full" style="margin-top:16px" href="tel:1350">${ico('phone')}고용노동부 1350 전화</a></div><a class="btn gry full" style="margin-top:10px" href="#/job/${j.id}" data-replace>공고로 돌아가기</a></div>` };
-  const [h, p, b] = q[CK.step];
-  return { title: '확인 문자 (체험)', html: `<div class="pg">
-    <p class="note">일이 끝난 다음 날, 일하신 분께 이런 문자가 가요. 번호만 누르면 돼요.</p>
-    <div class="ckq"><h2>${h}</h2><p>${p}</p><div class="btns">${b.map(([a, l], i) => `<button class="btn ${i ? 'gry' : 'navy'}" data-act="${a}" data-id="${j.id}">${l}</button>`).join('')}</div></div>
-  </div>` };
-};
-
-/* 홍보 전단: 인력사무소·함바집·편의점 게시판에 붙이는 한 장 (아래 떼어 가는 번호표) */
-V.flyer = () => ({ title: '홍보 전단', html: `<div class="pg">
-  <div class="flyer"><img src="${IMG.logo}" alt="현장119">
-    <p class="h">오늘 일, 내일 일<br><em>전화 한 통</em>이면<br>문자로 알려 드려요</p>
-    <p class="ph">${CONFIG.phone}</p>
-    <p class="ls">구직자는 무료 · 가입 없이 말로 등록</p>
-    <p class="cs">경비 · 청소 · 주방 · 주차 · 건설<br>물류·택배 · 이사 · 행사</p>
-    <p class="ft">사람 구하는 업체도 전화 한 통이면 등록<br>${esc(CONFIG.company.name)}</p>
-    <div class="tear">${('<span><b>현장119</b>' + CONFIG.phone + '</span>').repeat(8)}</div></div>
-  <p class="note" style="margin-top:12px">A4로 인쇄해서 붙이세요. 아래 번호표는 한 장씩 떼어 가요.</p>
-</div>`, bar: `<a class="btn gry" data-act="back">이전</a><button class="btn red" data-act="print">${ico('doc')}인쇄하기</button>` });
-
-V.price = () => { const pr = CONFIG.prices;
-  return { title: '요금 안내', html: `<div class="pg">
-    <div class="co" style="background:var(--red)"><small style="color:#fff;opacity:.85">구직자는 항상 무료</small><h2>요금은 사람을 구하는<br>업체만 내요</h2></div>
-    <div class="info" style="margin-top:18px"><div><small>1건 등록</small><b>${won(pr.one)} · 7일 게시 + 문자 알림</b></div><div><small>월 정액</small><b>${won(pr.month)} · 한 달 무제한 등록</b></div><div><small>급구 표시</small><b>+${won(pr.urgent)} · 맨 위 노출</b></div><div><small>구직자</small><b>무료 · 등록과 알림 모두</b></div></div>
-    <p class="note" style="margin-top:14px">중간 수수료는 없어요. 연결된 뒤 임금은 업체가 구직자에게 직접 지급해요.</p>
+    <p class="note" style="margin-top:14px">사람을 다 구했으면 꼭 마감해 주세요. 전화(${CONFIG.phone})로 "마감해 주세요" 하셔도 돼요.</p>
   </div>` }; };
 
 V.about = () => { const c = CONFIG.company;
@@ -1133,7 +807,6 @@ V.branch = ({ sido } = {}) => { const x = sido ? sidoBy(sido) : null;
   <div class="sec-h"><h2>지사 하는 일</h2></div>
   <div class="how"><div><i>1</i><span><b>지역 업체 등록</b><small>식당·현장·관리업체 구인 받기</small></span></div><div><i>2</i><span><b>지역 구직자 모으기</b><small>전단·인력시장·소개로 등록</small></span></div><div><i>3</i><span><b>지사장끼리 소개</b><small>옆 지역 지사장 소개 시 매출 나눔</small></span></div></div>
 
-  <button class="btn line full" style="margin-top:16px" data-act="shareBranch">${ico('send')}이 안내를 문자로 보내기</button>
 
   <div class="sec-h"><h2>지사 문의</h2></div>
   <form class="frm" data-form="branch" novalidate>
@@ -1145,7 +818,6 @@ V.branch = ({ sido } = {}) => { const x = sido ? sidoBy(sido) : null;
     <button class="btn red full">지사 문의 보내기</button>
   </form>
   <p class="note" style="margin-top:12px">가맹비 없이 시작해요. 조건과 매출 배분은 본사 상담 후 계약으로 정해요.</p>
-  <a class="sub-l" href="#/partner">지사장 화면 미리 보기 (정산)${ico('chev')}</a>
 </div>` }; };
 
 const LEGAL = {
@@ -1161,7 +833,7 @@ V.admin = () => { const db = Store.db;
   const formJob = `<form class="frm" data-form="adJob" novalidate>
       <div class="fl"><b>직종<em>*</em></b>${opts('cat', CATS.map(c => [c.id, c.n]))}</div>
       <label class="fl"><b>업체·제목<em>*</em></b><input name="t" maxlength="24" placeholder="예) 역삼동 한식당 주방보조"></label>
-      <div class="fl"><b>지역<em>*</em></b>${opts('region', pairs(REGIONS))}</div>
+      <div class="fl"><b>지역<em>*</em></b>${opts('region', pairs(REGIONS))}<small class="note">목록에 없는 지역은 직접 입력 화면에서 받아 주세요</small></div>
       <div class="btns"><label class="fl"><b>근무일<em>*</em></b><input name="date" maxlength="10" placeholder="12/20"></label><label class="fl"><b>일당<em>*</em></b><input name="pay" type="number" inputmode="numeric" placeholder="120000"></label></div>
       <label class="fl"><b>업체 전화<em>*</em></b><input name="tel" type="tel" inputmode="tel" maxlength="13"></label>
       <button class="btn red full">${ico('send')}저장하고 맞는 구직자에게 알림</button></form>`;
@@ -1177,6 +849,10 @@ V.admin = () => { const db = Store.db;
     <p class="note" style="margin:14px 0 10px">전화를 받으면서 바로 입력하세요. 저장하면 조건 맞는 쪽에 문자 알림이 나가요.</p>
     <div class="seg"><button data-act="adTab" data-k="job" class="${AD.tab === 'job' ? 'on' : ''}">구인 전화</button><button data-act="adTab" data-k="seek" class="${AD.tab === 'seek' ? 'on' : ''}">구직 전화</button></div>
     <div style="margin-top:18px">${AD.tab === 'job' ? formJob : formSeek}</div>
+    <div class="sec-h"><h2>게시 중 공고 (마감 처리)</h2></div>
+    <div class="log">${Store.live().slice(0, 12).map(j => `<div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>${esc(j.t)}</b> · ${esc(j.region)}</span><button class="btn gry sm" data-act="close" data-id="${j.id}">마감</button></div>`).join('') || '<div>게시 중인 공고가 없어요</div>'}</div>
+    <div class="sec-h"><h2>허위 공고 신고</h2></div>
+    <div class="log">${db.reports.map(r => `<div><b>${esc((Store.job(r.job) || {}).t || r.job)}</b> · ${new Date(r.at).toLocaleString('ko-KR')}</div>`).join('') || '<div>들어온 신고가 없어요</div>'}</div>
     <div class="sec-h"><h2>최근 보낸 알림</h2></div>
     <div class="log">${db.sent.slice(0, 8).map(x => `<div><b>${esc(x.to)}</b> · ${esc(x.msg)}</div>`).join('') || '<div>아직 보낸 알림이 없어요</div>'}</div>
     <div class="sec-h"><h2>지사 문의</h2></div>
@@ -1185,33 +861,24 @@ V.admin = () => { const db = Store.db;
 
 /* ----- 9. 라우트 ----- */
 Router.add('/', () => V.home(), { brand: 1, tab: 'home' });
-Router.add('/regions', () => V.home({ mode: 'region' }), { brand: 1, tab: 'region' });
-Router.add('/partner', V.partner);
+Router.add('/regions', () => V.home({ mode: 'region' }), { brand: 1, tab: 'home' });
 Router.add('/reg', V.choice, { brand: 1, tab: 'reg' });
-Router.add('/r/:sido', V.area, { brand: 1, tab: 'region' });
-Router.add('/jobs', V.jobs, { brand: 1, tab: 'jobs' });
-Router.add('/jobs/:cat', V.jobs, { brand: 1, tab: 'jobs' });
-Router.add('/job/:id', V.job);
-Router.add('/seek', V.seek);
-Router.add('/seek/:sido', V.seek);
-Router.add('/seeked', V.seeked);
 Router.add('/post', V.post, { brand: 1, tab: 'reg' });
 Router.add('/post/:sido', V.post, { brand: 1, tab: 'reg' });
 Router.add('/pay/:id', V.pay);
 Router.add('/posted/:id', V.posted);
+Router.add('/seek', V.seek, { brand: 1, tab: 'seek' });
+Router.add('/seek/:sido', V.seek, { brand: 1, tab: 'seek' });
+Router.add('/seeked', V.seeked);
+Router.add('/job/:id', V.job);
 Router.add('/alerts', V.alerts);
 Router.add('/more', V.more, { brand: 1, tab: 'more' });
-Router.add('/price', V.price);
+Router.add('/mine', V.mine);
 Router.add('/about', V.about);
 Router.add('/branch', V.branch);
 Router.add('/branch/:sido', V.branch);
 Router.add('/legal/:k', V.legal);
 Router.add('/admin', V.admin);
-Router.add('/mine', V.mine);
-Router.add('/ars', V.ars);
-Router.add('/ai', V.ai);
-Router.add('/check/:id', V.check);
-Router.add('/flyer', V.flyer);
 
 /* ----- 10. 동작 · 폼 ----- */
 let tt;
@@ -1224,35 +891,11 @@ const notify = (to, msg) => { Store.db.sent.unshift({ to, msg, at: Date.now() })
 const A = {
   back: () => Nav.back(),
   big: () => { const on = document.documentElement.classList.toggle('big'); try { localStorage.setItem('hj119.big', on ? '1' : ''); } catch (e) { /* 저장 막힘 */ } Router.render(); toast(on ? '큰 글씨로 바꿨어요' : '보통 글씨로 바꿨어요'); },
-  say: b => Say.ok ? Say.say(jobSpeech(Store.job(b.dataset.id)) + ' ' + Store.job(b.dataset.id).memo) : toast('이 휴대폰은 소리 읽기를 지원하지 않아요'),
-  call: b => { const j = Store.job(b.dataset.id); j.calls = (j.calls || 0) + 1; Store.save(); location.href = 'tel:' + j.tel; },
-  again: b => { const o = Store.job(b.dataset.id), t = new Date(Date.now() + 864e5);
-    const j = Object.assign({}, o, { id: Store.id('j'), st: 'pay', date: `${t.getMonth() + 1}/${t.getDate()}`, urgent: 0, calls: 0, at: Date.now() });
-    Store.db.jobs.unshift(j); Store.db.mine.unshift(j.id); Store.save(); PAY.plan = 'one'; PAY.urgent = false; toast('내일 날짜로 똑같이 만들었어요'); go('#/pay/' + j.id); },
-  share: () => { const t = `일 구할 땐 현장119! 전화 한 통(${CONFIG.phone})이면 맞는 일자리를 문자로 알려 줘요. 구직자는 무료예요.`;
-    if (navigator.share) navigator.share({ title: '현장119', text: t, url: CONFIG.siteUrl }).catch(() => {}); else location.href = 'sms:?&body=' + encodeURIComponent(t + ' ' + CONFIG.siteUrl); },
-  print: () => window.print(),
-  shareBranch: () => { const t = `[현장119 지사 모집] 가맹비 0원, 시·구 단위 지역 독점, 지역 매출 배분. 인력사무소 사장님 환영합니다. 전화 ${CONFIG.phone}`, u = CONFIG.siteUrl + '#/branch';
-    if (navigator.share) navigator.share({ title: '현장119 지사 모집', text: t, url: u }).catch(() => {}); else location.href = 'sms:?&body=' + encodeURIComponent(t + ' ' + u); },
-  key: b => ARS.press(b.dataset.k),
-  arsOn: () => ARS.start(),
-  arsOff: () => ARS.end(),
-  aiGo: () => AI.begin(),
-  aiSound: b => { Say.on = !Say.on; if (!Say.on) Say.stop(); b.textContent = Say.on ? '소리 끄기' : '소리 켜기'; },
-  aiPath: b => AI.choose(b.dataset.v, b.textContent),
-  aiA: b => AI.put(b.dataset.v, b.dataset.l),
-  ckWork: () => { CK.step = 1; Router.render(); },
-  ckNo: () => { CK.step = 2; Router.render(); },
-  ckPaid: b => { const j = Store.job(b.dataset.id), t = Store.db.trust[j.co] || [0, 0]; Store.db.trust[j.co] = [t[0] + 1, t[1] + 1]; Store.save(); CK.step = 2; Router.render(); },
-  ckUnpaid: b => { const j = Store.job(b.dataset.id), t = Store.db.trust[j.co] || [0, 0]; Store.db.trust[j.co] = [t[0], t[1] + 1]; Store.save(); CK.step = 3; Router.render(); },
-  jCat: b => { JF.cat = b.dataset.k; go('#/jobs', true); },
+  close: b => { const j = Store.job(b.dataset.id); if (!j || !confirm('이 공고를 마감할까요? 목록에서 내려가요.')) return; j.st = 'closed'; Store.save(); toast('마감했어요'); Router.render(); },
+  report: b => { Store.db.reports.unshift({ job: b.dataset.id, at: Date.now() }); Store.save(); toast('신고가 접수됐어요. 확인 후 조치할게요'); },
   hMode: b => { const y = $('view').scrollTop; HF.mode = b.dataset.k; Router.render(); $('view').scrollTop = y; },
   hSido: b => { const y = $('view').scrollTop; HF.sido = HF.sido === b.dataset.k ? '' : b.dataset.k; Router.render(); $('view').scrollTop = y; },
-  ptSido: b => { PT.sido = b.value; Router.render(); },
-  shareRef: () => { const k = 'HJ-' + PT.sido.toUpperCase().replace('_', ''), t = `현장119로 사람 구하실 때 추천코드 ${k}를 적어 주세요. 전화 한 통(${CONFIG.phone})이면 등록돼요.`;
-    if (navigator.share) navigator.share({ title: '현장119', text: t, url: CONFIG.siteUrl }).catch(() => {}); else location.href = 'sms:?&body=' + encodeURIComponent(t + ' ' + CONFIG.siteUrl); },
-  aCat: b => { const y = $('view').scrollTop; AF.cat = b.dataset.k; Router.render(); $('view').scrollTop = y; },
-  jSido: b => { JF.sido = b.dataset.k; if (b.dataset.go) go('#/jobs'); else Router.render(); },
+  hCat: b => { const y = $('view').scrollTop; HF.cat = HF.cat === b.dataset.k ? '' : b.dataset.k; Router.render(); $('view').scrollTop = y; },
   step: b => { const x = b.parentNode.querySelector('input'); x.value = Math.min(99, Math.max(1, (+x.value || 1) + (+b.dataset.d))); },
   plan: b => { PAY.plan = b.dataset.k; Router.render(); },
   urgent: () => { PAY.urgent = !PAY.urgent; Router.render(); },
@@ -1260,22 +903,19 @@ const A = {
   reset: () => { if (!confirm('시연 데이터를 처음 상태로 돌릴까요?')) return; Store.reset(); toast('처음 상태로 돌렸어요'); go('#/', true); },
   payDone: b => { const j = Store.job(b.dataset.id); const pr = CONFIG.prices;
     j.st = 'live'; j.urgent = PAY.urgent ? 1 : 0; j.at = Date.now();
-    Store.db.orders.unshift({ job: j.id, amt: (PAY.plan === 'one' ? pr.one : pr.month) + (PAY.urgent ? pr.urgent : 0), plan: PAY.plan, ref: j.ref ? 1 : 0, at: Date.now() });
+    Store.db.orders.unshift({ job: j.id, amt: (PAY.plan === 'one' ? pr.one : pr.month) + (PAY.urgent ? pr.urgent : 0), plan: PAY.plan, at: Date.now() });
     Match.seekersFor(j).forEach(s => notify(s.n, `[현장119] ${j.t} ${won(j.pay)} ${j.date}`));
     Store.save(); go('#/posted/' + j.id, true); }
 };
 
 const FORMS = {
-  aiIn: (f, d) => { const v = String(d.v || '').trim(), k = AI.steps[AI.at];
-    if (!v || (k === 'tel' && !telOk(v))) { f.elements.v.classList.add('bad'); toast(k === 'tel' ? '휴대폰 번호를 확인해 주세요' : '한 번 더 입력해 주세요'); return; }
-    AI.put(v, v); },
   seek: (f, d) => { const bad = need(d, ['n', 'tel', 'age', 'cats', 'regions', 'agree']);
     const rg = String(d.regions || '').split(',').filter(Boolean); d.sidos = rg.includes('*') ? [d.ssido] : []; d.regions = rg.filter(r => r !== '*').join(','); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
     Store.db.me = { id: 'me', n: d.n.trim(), tel: d.tel.trim(), age: d.age, cats: d.cats.split(','), regions: d.regions ? d.regions.split(',') : [], sidos: d.sidos, days: d.days ? d.days.split(',') : [], pay: d.pay, when: d.when || WHENS[0], src: 'app', at: Date.now() };
     Store.save(); go('#/seeked', true); },
-  post: (f, d) => { const bad = need(d, ['sido', 'cat', 't', 'n', 'region', 'place', 'date', 'time', 'pay', 'co', 'tel', 'agree']); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
+  post: (f, d) => { const bad = need(d, ['sido', 'cat', 't', 'n', 'region', 'place', 'date', 'time', 'pay', 'co', 'tel', 'agree'].concat(d.cat === 'drive' ? ['lic'] : [])); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
     const [, mo, da] = d.date.split('-');
-    const j = { id: Store.id('j'), st: 'pay', sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), urgent: 0, tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', ref: String(d.ref || '').trim().toUpperCase(), at: Date.now() };
+    const j = { id: Store.id('j'), st: 'pay', sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), urgent: 0, tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', lic: d.cat === 'drive' ? d.lic : '', at: Date.now() };
     Store.db.jobs.unshift(j); Store.db.mine.unshift(j.id); Store.save(); PAY.plan = 'one'; PAY.urgent = false; go('#/pay/' + j.id, true); },
   branch: (f, d) => { const bad = need(d, ['n', 'tel', 'kind', 'region']); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
     Store.db.branches.unshift({ n: d.n.trim(), tel: d.tel.trim(), kind: d.kind, region: `${sidoBy(d.region).n} ${(d.gu || '').trim()}`.trim(), job: (d.job || '').trim(), at: Date.now() }); Store.save(); toast('문의를 보냈어요. 본사에서 연락드릴게요'); f.reset(); Router.render(); },
@@ -1297,6 +937,7 @@ function bind() {
     if (op) { const box = op.parentNode, inp = box.nextElementSibling;
       if (box.hasAttribute('data-multi')) { op.classList.toggle('on'); inp.value = [...box.querySelectorAll('.on')].map(x => x.dataset.v).join(','); }
       else { box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === op)); inp.value = op.dataset.v; }
+      if (box.dataset.name === 'cat' && $('lic')) $('lic').hidden = op.dataset.v !== 'drive';
       box.classList.remove('bad'); return; }
     const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act]) { e.preventDefault(); A[b.dataset.act](b); }
   });
@@ -1312,7 +953,6 @@ function bind() {
   document.addEventListener('input', e => { e.target.classList && e.target.classList.remove('bad'); });
   document.addEventListener('change', e => { if (e.target.type === 'checkbox') e.target.parentNode.classList.remove('bad');
     if (e.target.name === 'sido' && $('gu')) $('gu').innerHTML = guField(e.target.value);
-    if (e.target.matches('[data-pt]')) A.ptSido(e.target);
     if (e.target.name === 'ssido' && $('sgu')) $('sgu').innerHTML = seekGu(e.target.value); });
   addEventListener('popstate', () => Router.render());
 }
