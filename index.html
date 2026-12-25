@@ -339,6 +339,7 @@ html.big .bigb{background:#fde047}
 .log b{color:var(--ink)}
 .foot{word-break:keep-all;margin:30px -18px -28px;padding:18px 18px 26px;background:var(--soft);font-size:13px;line-height:1.6;color:var(--mute);text-align:center}
 .foot b{display:block;margin-bottom:4px;font-size:14px;color:var(--sub)}
+.foot span{display:block}.foot i{font-style:normal;margin:0 8px;color:var(--line)}.foot a{color:inherit}
 .legal h3{margin-top:20px;font-size:16px;font-weight:800}.legal p{margin-top:6px;font-size:15px;color:var(--sub);line-height:1.7}
 @keyframes flt3{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 6px))}}
 </style>
@@ -369,12 +370,12 @@ const CONFIG = {
   phone: '1544-1919',        /* 화면에 보이는 대표번호 */
   dial: '010-5834-7784',      /* 실제로 걸리는 번호 (대표번호 개통 전까지 임시) */
   company: {
-    name: '(주)한강의기적', brand: '현장119', ceo: '(대표자명 입력)', bizNo: '(사업자등록번호 입력)',
-    address: '서울특별시 강남구 (주소 입력)', email: '(이메일 입력)',
+    name: '(주)현장119', brand: '현장119', ceo: '이명성', bizNo: '(사업자등록번호 입력)',
+    address: '서울시 서초구 서초대로 73길 23 7층', email: '(이메일 입력)', cs: '010-5834-7784',
     jobInfoNo: '(직업정보제공사업 신고번호 입력)'
   },
   prices: { one: 9900, month: 99000, urgent: 5000 },   /* 구인 1건 · 월 정액 · 급구 상단 노출 */
-  bank: { name: '(은행명)', no: '(계좌번호 입력)', holder: '(주)한강의기적' }
+  bank: { name: '(은행명)', no: '(계좌번호 입력)', holder: '(주)현장119' }
 };
 
 /* ----- 2. 아이콘 (선 아이콘) ----- */
@@ -587,8 +588,9 @@ const jobCard = j => { const c = catOf(j.cat), x = sidoBy(j.sido);
   return `<a class="jc" href="#/job/${j.id}">
     <h3>${j.urgent ? '<span class="ug">급구</span>' : ''}${esc(j.t)}</h3><span class="pay">${payShort(j)}</span>
     <p class="mt"><b>${esc(c.n)}</b> · ${esc(where)} · ${j.n}명</p><span class="dt">${esc(j.date)} 근무</span></a>`; };
-/* 하단: 회사명과 임금 안내 한 줄만 (사업자 정보는 회사소개 화면에) */
-const foot = () => `<footer class="foot"><b>${esc(CONFIG.company.name)}</b>근로계약과 임금은 구인업체와 구직자가 직접 정합니다.</footer>`;
+/* 하단: 회사명 · 주소 · 대표 · 고객센터 (나머지 사업자 정보는 회사소개 화면에) */
+const foot = () => { const c = CONFIG.company;
+  return `<footer class="foot"><b>${esc(c.name)}</b><span>${esc(c.address)}</span><span>대표 : ${esc(c.ceo)}<i>|</i>고객센터 : <a href="tel:${esc(c.cs)}">${esc(c.cs)}</a></span></footer>`; };
 
 /* 메인: 지역 선택 (시안 그대로 3칸) */
 /* 메인: 일 구해요 / 사람 구해요 · 전화 · 전체 | 지역별 | 업종별 */
