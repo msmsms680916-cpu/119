@@ -497,9 +497,11 @@ const Store = {
     } catch (e) { this.failed = true; toast(e.message); }
   },
   job(id) { return this.db.jobs.find(j => j.id === String(id)); },
-  live() { const old = Date.now() - 7 * 864e5; return this.db.jobs.filter(j => j.st === 'live' && j.at > old).sort((a, b) => b.urgent - a.urgent || b.at - a.at); },
+  live() { const old = Date.now() - 7 * 864e5, today = todayIso(); return this.db.jobs.filter(j => j.st === 'live' && j.at > old && !(j.wd && j.wd < today)).sort((a, b) => b.urgent - a.urgent || b.at - a.at); },
   token(id) { const m = this.db.mine.find(x => x.id === String(id)); return m ? m.token : ''; }
 };
+/* 오늘 날짜 (서울, YYYY-MM-DD) — 근무일이 지난 공고는 목록에서 뺌 */
+const todayIso = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 /* 아직 못 받아 왔을 때 보여 줄 칸 */
 const loading = () => Store.failed
   ? `<div class="emp">일자리를 불러오지 못했어요<br><button class="btn gry sm" data-act="retry" style="margin-top:10px">다시 불러오기</button></div>`
@@ -939,7 +941,7 @@ const FORMS = {
     return []; },
   post: (f, d) => { const bad = need(d, ['sido', 'cat', 't', 'n', 'region', 'place', 'date', 'time', 'pay', 'co', 'tel', 'agree'].concat(d.cat === 'drive' ? ['lic'] : [])); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
     const [, mo, da] = d.date.split('-');
-    const p = { sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', lic: d.cat === 'drive' ? d.lic : '' };
+    const p = { sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, work_date: d.date, time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', lic: d.cat === 'drive' ? d.lic : '' };
     busy(f, async () => {
       const r = await Api.rpc('create_job', { p });
       Store.db.mine.unshift({ id: String(r.id), token: r.token }); Store.put(r); Store.save();
