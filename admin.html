@@ -182,7 +182,7 @@ const SIDO = [
 ];
 const sidoBy = k => SIDO.find(x => x.k === k);
 const AGES = ['40대 이하', '50대', '60대', '70대 이상'];
-const PMS = ['당일 지급', '주급', '월급', '협의'];
+const PMS = [['당일 지급', '일당 (당일 지급)'], ['주급', '일당 (주급)'], ['월급', '월급'], ['시급', '시급'], ['협의', '협의']];
 const catName = id => (CATS.find(c => c.id === id) || { n: id }).n;
 
 /* =========================================================
@@ -267,7 +267,7 @@ V.jobs = () => { const pill = (k, n) => `<button data-act="jst" data-k="${k}" cl
     <div><div class="tg">${stBadge(j)}${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${esc(catName(j.cat))}</span><span class="bdg b">${esc(j.region)}</span>
       ${j.source ? `<span class="bdg">${esc(j.source)}</span>` : ''}${j.reports ? `<span class="bdg r">신고 ${j.reports}</span>` : ''}</div>
       <h3>${esc(j.t)}</h3>
-      <p class="mt">${won(j.pay)} · ${esc(j.date)} ${esc(j.time)} · ${j.n}명${j.co && j.co !== '-' ? ' · ' + esc(j.co) : ''} · ${esc(j.tel)} · 등록 ${day(j.created)}${j.source_url ? ` · <a href="${esc(j.source_url)}" target="_blank" rel="noopener" style="color:var(--blue)">원문</a>` : ''}</p></div>
+      <p class="mt">${({ '월급': '월급 ', '시급': '시급 ', '협의': '협의 ' })[j.pm] || '일당 '}${won(j.pay)} · ${esc(j.date)} ${esc(j.time)} · ${j.n}명${j.co && j.co !== '-' ? ' · ' + esc(j.co) : ''} · ${esc(j.tel)} · 등록 ${day(j.created)}${j.source_url ? ` · <a href="${esc(j.source_url)}" target="_blank" rel="noopener" style="color:var(--blue)">원문</a>` : ''}</p></div>
     <div class="ac"><button class="btn sm line" data-act="editJob" data-id="${j.id}">수정</button>
       ${j.st === 'live' && !j.old && !j.past ? `<button class="btn sm gry" data-act="setJob" data-st="closed" data-id="${j.id}">마감</button>` : `<button class="btn sm gry" data-act="setJob" data-st="live" data-id="${j.id}">다시 게시</button>`}
       <button class="btn sm dng" data-act="delJob" data-id="${j.id}">삭제</button></div></div>`).join('') || '<div class="emp">공고가 없어요</div>'}</div>
@@ -319,8 +319,8 @@ const jobSheet = (j = {}) => { const isNew = !j.id, t = (j.time || '').replace(/
     <label class="fl"><b>구·시<em>*</em></b><span id="guBox">${guField(j.sido, j.region)}</span></label>
     <label class="fl"><b>업체명</b><input name="co" maxlength="30" value="${esc(j.co || '')}" placeholder="예) ○○건설"></label>
     <label class="fl"><b>근무일<em>*</em></b><input name="date" type="date" value="${esc(j.wd || toIso(j.date))}"></label>
-    <label class="fl"><b>일당(원)<em>*</em></b><input name="pay" inputmode="numeric" value="${j.pay ? (+j.pay).toLocaleString('ko-KR') : ''}" data-money placeholder="예) 150,000"></label>
-    <label class="fl"><b>지급</b><select name="pm">${opt(PMS, j.pm || PMS[0])}</select></label>
+    <label class="fl"><b>급여(원)<em>*</em></b><input name="pay" inputmode="numeric" value="${j.pay ? (+j.pay).toLocaleString('ko-KR') : ''}" data-money placeholder="일당 150,000 / 월급 2,500,000"></label>
+    <label class="fl"><b>급여 형태<em>*</em></b><select name="pm">${opt(PMS, j.pm || '당일 지급')}</select></label>
     <label class="fl"><b>인원</b><input name="n" type="number" min="1" max="999" value="${esc(j.n || 1)}"></label>
     <label class="fl" id="licBox"${j.cat === 'drive' ? '' : ' hidden'}><b>필요 면허</b><select name="lic"><option value="">상관없음</option>${opt(LICENSES, j.lic)}</select></label>
     <label class="fl"><b>출처</b><select name="source"><option value="">선택 안 함</option>${opt(CONFIG.sources, j.source)}</select></label>
