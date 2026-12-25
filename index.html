@@ -160,14 +160,18 @@ button{cursor:pointer}
 .bnr3 .ico{width:22px;height:22px}
 
 /* 일자리 카드 */
-.jl{display:grid;gap:10px}
-.jc{display:block;padding:16px;border-radius:var(--r);border:1.5px solid var(--line)}
-.jc .tp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
-.jc .tp .t{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
-.jc h3{margin-top:8px;font-size:17.5px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jc .pay{margin-top:4px;font-size:21px;font-weight:900;color:var(--red)}.jc .pay small{font-size:14px;font-weight:700;color:var(--sub)}
-.jc .mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:14px;color:var(--sub)}
-.jc .mt span{display:flex;align-items:center;gap:3px;white-space:nowrap}.jc .mt .ico{width:16px;height:16px}
+.jl{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.jl>.emp{border:0}
+/* 공고 한 줄: 위 = 제목 + 일당, 아래 = 업종 · 지역 · 근무일 · 인원 */
+.jc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.jc:last-child{border-bottom:0}
+.jc:active{background:var(--soft)}
+.jc h3{min-width:0;font-size:16px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jc h3 .ug{display:inline-block;margin-right:5px;padding:0 5px;border-radius:5px;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:19px;vertical-align:2px}
+.jc .pay{font-size:16px;font-weight:900;color:var(--red);white-space:nowrap;text-align:right}
+.jc .mt{min-width:0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jc .mt b{font-weight:700;color:var(--sub)}
+.jc .dt{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap;text-align:right}
 
 /* =========================================================
  * 5. 일자리 상세 · 등록 폼
@@ -333,7 +337,7 @@ html.big .bigb{background:#fde047}
 .log{display:grid;gap:8px}
 .log div{padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--sub)}
 .log b{color:var(--ink)}
-.foot{margin:30px -18px -28px;padding:18px 18px 26px;background:var(--soft);font-size:13px;line-height:1.6;color:var(--mute);text-align:center}
+.foot{word-break:keep-all;margin:30px -18px -28px;padding:18px 18px 26px;background:var(--soft);font-size:13px;line-height:1.6;color:var(--mute);text-align:center}
 .foot b{display:block;margin-bottom:4px;font-size:14px;color:var(--sub)}
 .legal h3{margin-top:20px;font-size:16px;font-weight:800}.legal p{margin-top:6px;font-size:15px;color:var(--sub);line-height:1.7}
 @keyframes flt3{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 6px))}}
@@ -579,9 +583,10 @@ const Layout = {
 /* ----- 8. 화면 ----- */
 const V = {};
 const jobCard = j => { const c = catOf(j.cat), x = sidoBy(j.sido);
-  return `<a class="jc" href="#/job/${j.id}"><div class="tp">${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${c.n}</span><span class="bdg b">${x ? esc(x.s) + ' ' : ''}${esc(j.region)}</span><span class="t">${esc(j.date)} 근무</span></div>
-    <h3>${esc(j.t)}</h3><div class="pay">${won(j.pay)} <small>일당</small></div>
-    <div class="mt">${has(j.time) ? `<span>${ico('clock')}${esc(j.time)}</span>` : ''}<span>${ico('people')}${j.n}명</span>${has(j.place) ? `<span>${ico('pin')}${esc(j.place)}</span>` : ''}</div></a>`; };
+  const where = (x ? x.s + ' ' : '') + j.region;
+  return `<a class="jc" href="#/job/${j.id}">
+    <h3>${j.urgent ? '<span class="ug">급구</span>' : ''}${esc(j.t)}</h3><span class="pay">${won(j.pay)}</span>
+    <p class="mt"><b>${esc(c.n)}</b> · ${esc(where)} · ${j.n}명</p><span class="dt">${esc(j.date)} 근무</span></a>`; };
 /* 하단: 회사명과 임금 안내 한 줄만 (사업자 정보는 회사소개 화면에) */
 const foot = () => `<footer class="foot"><b>${esc(CONFIG.company.name)}</b>근로계약과 임금은 구인업체와 구직자가 직접 정합니다.</footer>`;
 
@@ -649,7 +654,6 @@ const kvRows = j => { const row = (k, v, cls = '') => `<div${cls ? ` class="${cl
     row('근무일', esc(j.date)), has(j.time) ? row('출근', esc(j.time)) : '', row('인원', j.n + '명'),
     has(j.place) && j.place !== j.region ? row('장소', esc(j.place)) : '', j.lic ? row('필요 면허', esc(j.lic)) : '',
     j.pm ? row('지급', esc(j.pm)) : '', has(j.co) ? row('업체', esc(j.co)) : '',
-    row('연락처', `<a href="tel:${esc(j.tel)}" class="kvtel">${esc(j.tel)}</a>`),
     has(j.memo) ? row('안내', esc(j.memo), 'memo') : ''].join('')}</div>`; };
 
 /* 선택 버튼 묶음 (하나 또는 여러 개) */
