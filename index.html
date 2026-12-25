@@ -176,7 +176,9 @@ button{cursor:pointer}
 .jd .pay{margin-top:8px;font-size:28px;font-weight:900;color:var(--red)}.jd .pay small{font-size:16px;color:var(--sub)}
 .kv{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
 .kv div{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
-.kv small{flex:none;width:76px;color:var(--mute);font-size:15px}.kv b{font-weight:700}
+.kv small{flex:none;width:76px;color:var(--mute);font-size:15px}.kv b{font-weight:700;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.kv .memo{flex-direction:column;gap:6px}.kv .memo b{font-weight:500;white-space:pre-line;line-height:1.7;color:var(--sub)}
+.kv .kvtel{color:var(--red);text-decoration:underline;font-size:17px}
 .bbar{flex:none;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + var(--safe));border-top:1px solid var(--line);background:#fff}
 .frm{display:grid;gap:22px}
 .fl{display:grid;gap:9px}
@@ -579,7 +581,7 @@ const V = {};
 const jobCard = j => { const c = catOf(j.cat), x = sidoBy(j.sido);
   return `<a class="jc" href="#/job/${j.id}"><div class="tp">${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${c.n}</span><span class="bdg b">${x ? esc(x.s) + ' ' : ''}${esc(j.region)}</span><span class="t">${esc(j.date)} 근무</span></div>
     <h3>${esc(j.t)}</h3><div class="pay">${won(j.pay)} <small>일당</small></div>
-    <div class="mt"><span>${ico('clock')}${esc(j.time)}</span><span>${ico('people')}${j.n}명</span><span>${ico('pin')}${esc(j.place)}</span></div></a>`; };
+    <div class="mt">${has(j.time) ? `<span>${ico('clock')}${esc(j.time)}</span>` : ''}<span>${ico('people')}${j.n}명</span>${has(j.place) ? `<span>${ico('pin')}${esc(j.place)}</span>` : ''}</div></a>`; };
 /* 하단: 회사명과 임금 안내 한 줄만 (사업자 정보는 회사소개 화면에) */
 const foot = () => `<footer class="foot"><b>${esc(CONFIG.company.name)}</b>근로계약과 임금은 구인업체와 구직자가 직접 정합니다.</footer>`;
 
@@ -634,11 +636,21 @@ V.job = ({ id }) => {
   return { title: c.n, html: `<div class="pg jd">
     <div style="display:flex;gap:6px;margin-top:6px">${j.urgent ? '<span class="bdg r">급구</span>' : ''}<span class="bdg">${c.n}</span><span class="bdg b">${esc(j.region)}</span></div>
     <h1>${esc(j.t)}</h1><div class="pay">${won(j.pay)} <small>일당</small></div>
-    <div class="kv"><div><small>근무일</small><b>${esc(j.date)}</b></div><div><small>시간</small><b>${esc(j.time)}</b></div><div><small>인원</small><b>${j.n}명</b></div><div><small>장소</small><b>${esc(j.place)}</b></div>${j.lic ? `<div><small>필요 면허</small><b>${esc(j.lic)}</b></div>` : ''}${j.pm ? `<div><small>지급</small><b>${esc(j.pm)}</b></div>` : ''}<div><small>업체</small><b>${esc(j.co)}</b></div><div><small>안내</small><b>${esc(j.memo)}</b></div></div>
+    ${kvRows(j)}
     <p class="note" style="margin-top:16px">근무 조건과 임금은 업체와 통화로 꼭 확인하세요. 현장119는 정보를 알려 드리며 근로계약에 관여하지 않아요.</p>
     <button class="rep" data-act="report" data-id="${j.id}">허위·불법 공고 신고</button>
   </div>`, bar: `<a class="btn gry" href="${Store.db.me ? '#/alerts' : '#/seek/' + j.sido}">${ico('bell')}${Store.db.me ? '알림' : '구직 등록'}</a><a class="btn red" href="tel:${esc(j.tel)}">${ico('phone')}전화하기</a>` };
 };
+
+/* 공고 자세히: 값이 있는 줄만 보여 줌 (출근 시간·장소는 빈 공고도 있음) */
+const has = v => v && v !== '-' && v !== '통화로 확인';
+const kvRows = j => { const row = (k, v, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><small>${k}</small><b>${v}</b></div>`;
+  return `<div class="kv">${[
+    row('근무일', esc(j.date)), has(j.time) ? row('출근', esc(j.time)) : '', row('인원', j.n + '명'),
+    has(j.place) && j.place !== j.region ? row('장소', esc(j.place)) : '', j.lic ? row('필요 면허', esc(j.lic)) : '',
+    j.pm ? row('지급', esc(j.pm)) : '', has(j.co) ? row('업체', esc(j.co)) : '',
+    row('연락처', `<a href="tel:${esc(j.tel)}" class="kvtel">${esc(j.tel)}</a>`),
+    has(j.memo) ? row('안내', esc(j.memo), 'memo') : ''].join('')}</div>`; };
 
 /* 선택 버튼 묶음 (하나 또는 여러 개) */
 /* 선택 버튼: 칸을 맞춘 격자 (cols: 한 줄에 몇 칸) */

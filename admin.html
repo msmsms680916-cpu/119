@@ -94,7 +94,7 @@ main{flex:1;overflow-y:auto}
 .fl>b{font-size:14px;font-weight:700}
 .fl>b em{color:var(--red);font-style:normal}
 .fl input,.fl select,.fl textarea{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
-.fl textarea{height:80px;padding:10px 12px;resize:vertical}
+.fl textarea{height:180px;padding:10px 12px;resize:vertical}
 .fl input:focus,.fl select:focus,.fl textarea:focus,.search:focus{outline:2px solid var(--blue);outline-offset:-1px}
 .fl.bad input,.fl.bad select{border-color:var(--red);background:var(--red-s)}
 .chk{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -315,10 +315,8 @@ const jobSheet = (j = {}) => { const isNew = !j.id, t = (j.time || '').replace(/
     <label class="fl"><b>제목<em>*</em></b><input name="t" maxlength="40" value="${esc(j.t || '')}" placeholder="예) 역삼동 신축현장 보통인부"></label>
     <label class="fl"><b>시·도<em>*</em></b><select name="sido" data-act="sido"><option value="">선택</option>${opt(SIDO.map(x => [x.k, x.n]), j.sido)}</select></label>
     <label class="fl"><b>구·시<em>*</em></b><span id="guBox">${guField(j.sido, j.region)}</span></label>
-    <label class="fl"><b>장소</b><input name="place" maxlength="60" value="${esc(j.place || '')}" placeholder="예) 역삼역 3번 출구 ○○빌딩"></label>
     <label class="fl"><b>업체명</b><input name="co" maxlength="30" value="${esc(j.co || '')}" placeholder="예) ○○건설"></label>
     <label class="fl"><b>근무일<em>*</em></b><input name="date" type="date" value="${esc(j.wd || toIso(j.date))}"></label>
-    <label class="fl"><b>출근 시간</b><input name="time" type="time" value="${/^\d{2}:\d{2}$/.test(t) ? t : ''}"></label>
     <label class="fl"><b>일당(원)<em>*</em></b><input name="pay" inputmode="numeric" value="${j.pay ? (+j.pay).toLocaleString('ko-KR') : ''}" data-money placeholder="예) 150,000"></label>
     <label class="fl"><b>지급</b><select name="pm">${opt(PMS, j.pm || PMS[0])}</select></label>
     <label class="fl"><b>인원</b><input name="n" type="number" min="1" max="999" value="${esc(j.n || 1)}"></label>
@@ -326,7 +324,7 @@ const jobSheet = (j = {}) => { const isNew = !j.id, t = (j.time || '').replace(/
     <label class="fl" id="licBox"${j.cat === 'drive' ? '' : ' hidden'}><b>필요 면허</b><select name="lic"><option value="">상관없음</option>${opt(LICENSES, j.lic)}</select></label>
     <label class="fl"><b>출처</b><select name="source"><option value="">선택 안 함</option>${opt(CONFIG.sources, j.source)}</select></label>
     <label class="fl w"><b>원래 공고 링크 (고용24 등에서 가져왔을 때)</b><input name="source_url" maxlength="300" value="${esc(j.source_url || '')}" placeholder="https://"></label>
-    <label class="fl w"><b>안내</b><textarea name="memo" maxlength="200" placeholder="예) 안전화 지참, 점심 제공">${esc(j.memo === '-' ? '' : j.memo || '')}</textarea></label>
+    <label class="fl w"><b>안내</b><textarea name="memo" maxlength="2000" rows="8" placeholder="예) 안전화 지참, 점심 제공 (줄바꿈 그대로 보여요)">${esc(j.memo === '-' ? '' : j.memo || '')}</textarea></label>
     <label class="chk fl w"><input type="checkbox" name="urgent" value="1"${j.urgent ? ' checked' : ''}>급구로 맨 위에 보이기</label>
     ${isNew ? '<label class="chk fl w"><input type="checkbox" name="notify" value="1" checked>저장하면 조건 맞는 구직자에게 알림 보내기</label>' : ''}
     <div class="ft fl w"><button class="btn gry" type="button" data-act="closeSheet">취소</button><button class="btn pri" type="submit">${isNew ? '게시하기' : '수정 저장'}</button></div>
@@ -404,6 +402,8 @@ const A = {
 const need = (f, names) => { let bad = 0; f.querySelectorAll('.fl.bad').forEach(x => x.classList.remove('bad'));
   names.forEach(n => { const el = f.elements[n]; if (el && !String(el.value || '').trim()) { el.closest('.fl').classList.add('bad'); bad++; } });
   if (bad) toast('빨간 칸을 채워 주세요'); return !bad; };
+/* 수정할 때 폼에서 뺀 칸(장소·출근 시간)은 원래 값을 그대로 둠 */
+const j0 = (f, k) => { const j = S.jobs.find(x => x.id === f.id.value); return j ? j[k] || '' : ''; };
 const num = v => +String(v || '').replace(/[^\d]/g, '') || 0;
 const FORMS = {
   login: f => { const pin = f.pin.value.trim(); if (!pin) return;
@@ -411,8 +411,8 @@ const FORMS = {
   job: f => { if (!need(f, ['cat', 't', 'sido', 'region', 'date', 'pay', 'tel'])) return;
     if (!telOk(f.tel.value)) { f.tel.closest('.fl').classList.add('bad'); toast('연락처를 확인해 주세요'); return; }
     const [, mo, da] = f.date.value.split('-');
-    const p = { id: f.id.value, cat: f.cat.value, t: f.t.value.trim(), sido: f.sido.value, region: f.region.value.trim(), place: f.place.value.trim() || f.region.value.trim(),
-      co: f.co.value.trim() || '-', date: `${+mo}/${+da}`, work_date: f.date.value, time: f.time.value ? f.time.value + ' 출근' : '통화로 확인', pay: num(f.pay.value), pm: f.pm.value, n: Math.max(1, +f.n.value || 1),
+    const p = { id: f.id.value, cat: f.cat.value, t: f.t.value.trim(), sido: f.sido.value, region: f.region.value.trim(), place: j0(f, 'place'),
+      co: f.co.value.trim() || '-', date: `${+mo}/${+da}`, work_date: f.date.value, time: j0(f, 'time'), pay: num(f.pay.value), pm: f.pm.value, n: Math.max(1, +f.n.value || 1),
       tel: f.tel.value.trim(), lic: f.cat.value === 'drive' ? f.lic.value : '', source: f.source.value, source_url: f.source_url.value.trim(), memo: f.memo.value.trim() || '-',
       urgent: f.urgent.checked, notify: f.notify ? f.notify.checked : false };
     if (p.source_url && !/^https?:\/\//.test(p.source_url)) { f.source_url.closest('.fl').classList.add('bad'); toast('링크는 https:// 로 시작해야 해요'); return; }
