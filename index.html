@@ -342,6 +342,49 @@ html.big .bigb{background:#fde047}
 .foot span{display:block}.foot i{font-style:normal;margin:0 8px;color:var(--line)}.foot a{color:inherit}
 .legal h3{margin-top:20px;font-size:16px;font-weight:800}.legal p{margin-top:6px;font-size:15px;color:var(--sub);line-height:1.7}
 @keyframes flt3{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 6px))}}
+/* =========================================================
+ * 7. 빈자리 긴급 (주황: 오늘 당장 빈 자리)
+ * ========================================================= */
+:root{--org:#ea580c;--org-d:#c2410c;--org-s:#fff4ec}
+.vbar{display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#c2410c 0%,#ea580c 55%,#f59e0b 100%);color:#fff;box-shadow:0 8px 18px rgba(234,88,12,.24)}
+.vbar>.ico{flex:none;width:26px;height:26px;stroke-width:2.2}
+.vbar span{flex:1;min-width:0}.vbar b{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.vbar b i{width:9px;height:9px;border-radius:50%;background:#fde047}
+.vbar small{display:block;font-size:13px;font-weight:700;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar em{flex:none;font-style:normal;height:36px;line-height:36px;padding:0 14px;border-radius:18px;background:#fff;color:var(--org-d);font-size:15px;font-weight:900}
+.vl{display:flex;flex-direction:column;border:1.5px solid #fed7aa;border-radius:var(--r);overflow:hidden;background:#fff}
+.vl>.emp{border:0}
+.vc{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.vc:last-child{border-bottom:0}
+@media (max-width:349px){.vc{grid-template-columns:50px minmax(0,1fr) auto;gap:9px;padding:11px 12px}.vc .tm b{font-size:15px}}
+.vc .tm{display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;border-radius:12px;background:var(--org-s);color:var(--org-d)}
+.vc .tm b{font-size:16px;font-weight:900;line-height:1.15;letter-spacing:-.4px;white-space:nowrap}.vc .tm small{font-size:11.5px;font-weight:800;line-height:1.2}
+.vc .tm.now{background:var(--org);color:#fff}
+.vc .tx{min-width:0}
+.vc h3{font-size:16px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc .mt{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vc .mt b{font-weight:700;color:var(--sub)}
+.vc .pay{font-size:16px;font-weight:900;color:var(--red);white-space:nowrap;text-align:right}
+.vc .pay small{display:block;font-size:12px;font-weight:700;color:var(--org-d)}
+.rb.org{background:linear-gradient(135deg,#c2410c 0%,#ea580c 55%,#f59e0b 100%)}.rb.org .go{color:var(--org-d)}
+.bdg.o{background:var(--org-s);color:var(--org-d)}
+.btn.org{background:var(--org);color:#fff}.btn.org:active{background:var(--org-d)}
+.fsec.org h3 i{background:var(--org)}.fsec.org .ops button.on{border-color:var(--org);background:var(--org);color:#fff}
+.vbox{margin-top:16px;padding:16px;border-radius:18px;background:var(--org-s)}
+.vbox h3{font-size:17px;font-weight:900;color:var(--org-d)}
+.vbox p{margin-top:2px;font-size:14px;color:var(--sub)}
+.vbox .fl>b{font-size:15px}.vbox .fl input{height:50px;border-radius:12px;font-size:16px}
+.vbox .ops button.on{border-color:var(--org);background:var(--org);color:#fff}
+.duo>*{min-width:0}.fl input[type=time],.fl input[type=date]{min-width:0}
+@media (max-width:360px){.vbox .duo{grid-template-columns:minmax(0,1fr)}}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ppl span{height:28px;line-height:28px;padding:0 10px;border-radius:14px;background:var(--soft);font-size:13.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ppl span.ok{background:var(--green-s);color:var(--green)}
+@media (prefers-reduced-motion:no-preference){
+  .vbar b i{animation:blink 1.2s ease-in-out infinite}
+  .vc .tm.now{animation:blink 1.6s ease-in-out infinite}
+  #view.enter .vc{animation:upIn .4s cubic-bezier(.2,.8,.2,1) both}
+}
+.vbar,.vc{transition:transform .12s ease}.vbar:active,.vc:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -407,6 +450,7 @@ const P = {
   star: '<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.5h4l.4-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  zap: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
   reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/>',
   /* 직종 */
   c_guard: '<path d="M12 3.5 5 6v5.5c0 4.4 3 8 7 9 4-1 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
@@ -488,23 +532,34 @@ const Api = {
 
 /* 공고는 서버에서 받아 오고, 이 휴대폰에는 내 구직 조건·읽은 알림·내 공고 열쇠만 남김 */
 const Store = {
-  db: { jobs: [], me: null, read: [], mine: [] },
+  /* vacs: 빈자리 긴급 · myv: 내가 올린 빈자리 열쇠 · applied: 내가 "갈게요" 누른 빈자리 */
+  db: { jobs: [], me: null, read: [], mine: [], vacs: [], myv: [], applied: [] },
   ready: false, failed: false, syncedAt: 0,
   load() {
-    try { const d = JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}; Object.assign(this.db, { me: d.me || null, read: d.read || [], mine: d.mine || [] }); }
+    try { const d = JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}; Object.assign(this.db, { me: d.me || null, read: d.read || [], mine: d.mine || [], myv: d.myv || [], applied: d.applied || [] }); }
     catch (e) { /* 처음 열었거나 저장소 막힘 */ }
   },
-  save() { const { me, read, mine } = this.db; try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ me, read: read.slice(-300), mine })); } catch (e) { /* 저장 막힘 */ } },
+  save() { const { me, read, mine, myv, applied } = this.db; try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ me, read: read.slice(-300), mine, myv: myv.slice(0, 100), applied: applied.slice(-100) })); } catch (e) { /* 저장 막힘 */ } },
   put(x) { const { token, ...j } = x; j.id = String(j.id); const old = this.job(j.id); if (old) return Object.assign(old, j); this.db.jobs.unshift(j); return j; },
+  putV(x) { const { token, ...v } = x; v.id = String(v.id); const old = this.vac(v.id); if (old) return Object.assign(old, v); this.db.vacs.unshift(v); return v; },
   async sync() {
     try {
-      const [live, mine] = await Promise.all([Api.rpc('list_jobs'), this.db.mine.length ? Api.rpc('my_jobs', { p: this.db.mine }) : []]);
-      this.db.jobs = []; (mine || []).concat(live || []).forEach(j => this.put(j));
+      const d = this.db;
+      const [live, mine, vl, vm] = await Promise.all([Api.rpc('list_jobs'), d.mine.length ? Api.rpc('my_jobs', { p: d.mine }) : [],
+        Api.rpc('list_vacs').catch(() => []), d.myv.length ? Api.rpc('my_vacs', { p: d.myv }).catch(() => []) : []]);
+      d.jobs = []; (mine || []).concat(live || []).forEach(j => this.put(j));
+      d.vacs = []; (vm || []).concat(vl || []).forEach(v => this.putV(v));
       this.ready = true; this.failed = false; this.syncedAt = Date.now();
     } catch (e) { this.failed = true; toast(e.message); }
   },
+  vac(id) { return this.db.vacs.find(v => v.id === String(id)); },
+  /* 지금 빈자리: 게시 중이고 시간이 안 지난 것, 빨리 시작하는 순 */
+  liveVacs() { const now = Date.now(); return this.db.vacs.filter(v => v.st === 'live' && v.exp > now).sort((a, b) => a.start - b.start); },
+  vtoken(id) { const m = this.db.myv.find(x => x.id === String(id)); return m ? m.token : ''; },
   job(id) { return this.db.jobs.find(j => j.id === String(id)); },
-  live() { const old = Date.now() - 7 * 864e5, today = todayIso(); return this.db.jobs.filter(j => j.st === 'live' && j.at > old && !(j.wd && j.wd < today)).sort((a, b) => b.urgent - a.urgent || b.at - a.at); },
+  /* 보이는 공고: 모집 마감일이 있으면 그날까지, 없으면 근무일까지(올린 뒤 7일 안) — 서버 _job_open과 같은 규칙 */
+  live() { const old = Date.now() - 7 * 864e5, today = todayIso();
+    return this.db.jobs.filter(j => j.st === 'live' && (j.until ? j.until >= today : j.at > old && !(j.wd && j.wd < today))).sort((a, b) => b.urgent - a.urgent || b.at - a.at); },
   token(id) { const m = this.db.mine.find(x => x.id === String(id)); return m ? m.token : ''; }
 };
 /* 오늘 날짜 (서울, YYYY-MM-DD) — 근무일이 지난 공고는 목록에서 뺌 */
@@ -558,6 +613,8 @@ const Router = {
     $('tabs').style.display = out.bar ? 'none' : '';
     document.title = (out.title ? out.title + ' · ' : '') + '현장119';
     if (out.after) out.after();
+    /* 빈자리·내 공고 화면에 들어오면 15초 넘은 목록은 새로 받아 옴 */
+    if (moved && Store.ready && /^#\/(now|mine|v\/.*)$/.test(Nav.hash()) && Date.now() - Store.syncedAt > 15e3) Store.sync().then(refresh);
   }
 };
 
@@ -587,7 +644,8 @@ const jobCard = j => { const c = catOf(j.cat), x = sidoBy(j.sido);
   const where = (x ? x.s + ' ' : '') + j.region;
   return `<a class="jc" href="#/job/${j.id}">
     <h3>${j.urgent ? '<span class="ug">급구</span>' : ''}${esc(j.t)}</h3><span class="pay">${payShort(j)}</span>
-    <p class="mt"><b>${esc(c.n)}</b> · ${esc(where)} · ${j.n}명</p><span class="dt">${esc(j.date)} 근무</span></a>`; };
+    <p class="mt"><b>${esc(c.n)}</b> · ${esc(where)} · ${j.n}명</p><span class="dt">${j.until ? `~${mdOf(j.until)} 마감` : esc(j.date) + ' 근무'}</span></a>`; };
+const mdOf = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 /* 하단: 회사명 · 주소 · 대표 · 고객센터 (나머지 사업자 정보는 회사소개 화면에) */
 const foot = () => { const c = CONFIG.company;
   return `<footer class="foot"><b>${esc(c.name)}</b><span>${esc(c.address)}</span><span>대표 : ${esc(c.ceo)}<i>|</i>고객센터 : <a href="tel:${esc(c.cs)}">${esc(c.cs)}</a></span></footer>`; };
@@ -605,6 +663,7 @@ V.home = ({ mode } = {}) => { if (mode) HF.mode = mode;
     <a class="hc g" href="#/seek">${ico('bell')}<b>일 구해요</b><small>무료 · 맞는 일 문자로</small></a>
     <a class="hc b" href="#/reg">${ico('building')}<b>사람 구해요</b><small>직접 또는 전화로 등록</small></a>
   </div>
+  ${vBar()}
   <a class="callbar" href="tel:${CONFIG.dial}">${ico('phone')}<span><b>${CONFIG.phone}</b><small>상담원이 대신 등록해요</small></span><em>전화</em></a>
   <div class="seg s3">${tab('all', `전체<em>${live.length}</em>`)}${tab('region', '지역별')}${tab('cat', '업종별')}</div>
   ${HF.mode === 'region' ? `<div class="sg">${SIDO.map(o => { const n = live.filter(j => j.sido === o.k).length; return `<button data-act="hSido" data-k="${o.k}" class="${o.k === HF.sido ? 'on' : n ? '' : 'z'}">${esc(o.s)}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` : ''}
@@ -614,6 +673,97 @@ V.home = ({ mode } = {}) => { if (mode) HF.mode = mode;
     : `<p class="pick">위에서 ${HF.mode === 'region' ? '지역' : '업종'}을 고르세요</p>`}
   ${foot()}
 </div>` }; };
+
+/* ----- 빈자리 긴급: 오늘 갑자기 빈 자리 → 주변 구직자에게 바로 문자 → "갈게요" ----- */
+const kst = t => new Date(t + 9 * 36e5).toISOString();            /* 서울 시간 글자 */
+const hm = t => kst(t).slice(11, 16);
+const dayKo = t => { const d = kst(t).slice(0, 10), td = todayIso(); if (d === td) return '오늘';
+  return d === kst(Date.now() + 864e5).slice(0, 10) ? '내일' : `${+d.slice(5, 7)}/${+d.slice(8, 10)}`; };
+const isNow = v => v.start <= Date.now() + 10 * 60e3;                /* 10분 안에 시작하면 '지금' */
+const vWhen = v => isNow(v) ? '지금 바로' : `${dayKo(v.start)} ${hm(v.start)}`;
+const vPay = v => !v.pay ? '급여 협의' : (v.pm === '시급' ? '시급 ' : '일 ') + manwon(v.pay);
+const vWhere = v => { const x = sidoBy(v.sido); return (x ? x.s + ' ' : '') + v.region + (v.place ? ' ' + v.place : ''); };
+const vCard = v => `<a class="vc" href="#/v/${v.id}">
+    <span class="tm${isNow(v) ? ' now' : ''}">${isNow(v) ? '<b>지금</b><small>바로</small>' : `<b>${hm(v.start)}</b><small>${dayKo(v.start)}</small>`}</span>
+    <span class="tx"><h3>${esc(v.t)}</h3><p class="mt"><b>${esc(catOf(v.cat).n)}</b> · ${v.n}명 · ${esc(vWhere(v))}</p></span>
+    <span class="pay">${vPay(v)}${v.apps ? `<small>신청 ${v.apps}명</small>` : ''}</span></a>`;
+/* 홈의 주황 띠: 빈자리가 있으면 몇 곳인지, 없으면 등록 안내 */
+const vBar = () => { const n = Store.liveVacs().length;
+  return `<a class="vbar" href="#/now">${ico('zap')}<span><b>${n ? `<i></i>지금 빈자리 ${n}곳` : '빈자리 긴급'}</b><small>${n ? '오늘 바로 갈 사람을 찾고 있어요' : '갑자기 사람이 빠졌다면 바로 알림'}</small></span><em>${n ? '보기' : '등록'}</em></a>`; };
+
+V.now = () => { const l = Store.liveVacs();
+  return { title: '빈자리 긴급', html: `<div class="pg">
+    <div class="lh" style="margin-top:12px"><h3>지금 빈자리 <em style="color:var(--org)">${l.length}곳</em></h3><a href="#/seek">문자로 받기</a></div>
+    <div class="vl">${!Store.ready ? loading() : l.map(vCard).join('') || `<div class="emp">지금은 빈자리가 없어요<br>구직 등록해 두면 생길 때 바로 문자 드려요</div>`}</div>
+    <p class="note" style="margin-top:10px">"갈게요"를 누르면 현장119가 바로 업체와 연결해 드려요.</p>
+    <a class="rb org" href="tel:${CONFIG.dial}" style="margin-top:22px"><span class="bi">${ico('phone')}</span><span class="tg">사장님용 · 시범 기간 무료</span>
+      <h3>사람이 갑자기<br>빠졌나요?</h3><p>전화 한 통이면 주변 구직자에게 바로 문자가 가요</p>
+      <span class="go">${ico('phone')}${CONFIG.phone} 전화로 등록</span></a>
+    <a class="tline" href="#/now/new" style="color:var(--org-d)">${ico('pen')}직접 입력해서 올리기</a>
+  </div>` }; };
+
+/* 빈자리 등록 (사장님) */
+const VW = [['now', '지금 바로'], ['h1', '1시간 뒤'], ['h2', '2시간 뒤'], ['set', '시간 정하기']];
+V.vnew = () => ({ title: '빈자리 등록', html: `<div class="pg pf">
+  <h2 class="ttl" style="margin-top:10px">빈자리 긴급 등록</h2>
+  <p class="tsub">등록하면 주변 구직자에게 바로 문자가 가요.</p>
+  <a class="callbar" href="tel:${CONFIG.dial}" style="margin-top:12px">${ico('phone')}<span><b>${CONFIG.phone}</b><small>급하면 전화가 더 빨라요</small></span><em>전화</em></a>
+  <form class="frm" data-form="vnew" style="margin-top:14px;gap:12px" novalidate>
+    <section class="fsec org"><h3><i>1</i>어떤 자리가 비었나요?</h3>
+      <div class="fl"><b>업종<em>*</em></b>${opts('cat', CATS.map(c => [c.id, c.n]))}</div>
+      <label class="fl"><b>하는 일<em>*</em></b><input name="t" maxlength="20" placeholder="예) 홀서빙, 주방보조, 상하차"></label>
+      <div class="fl"><b>필요 인원<em>*</em></b><div class="stp"><button type="button" data-act="step" data-d="-1" aria-label="한 명 줄이기">−</button><input name="n" type="number" inputmode="numeric" value="1" min="1" max="99"><span>명</span><button type="button" data-act="step" data-d="1" aria-label="한 명 늘리기">+</button></div></div>
+    </section>
+    <section class="fsec org"><h3><i>2</i>언제, 어디서?</h3>
+      <div class="fl"><b>언제부터<em>*</em></b>${opts('whenk', VW, 'now', 0, 2)}</div>
+      <div class="duo" id="vset" hidden><label class="fl"><b>날짜</b><select name="vday"><option value="0">오늘</option><option value="1">내일</option></select></label><label class="fl"><b>시작 시간</b><input name="vtime" type="time"></label></div>
+      <label class="fl"><b>몇 시까지</b><input name="hours" maxlength="12" placeholder="예) 22시까지"></label>
+      <div class="fl"><b>근무 지역<em>*</em></b><div class="duo"><select name="sido"><option value="">시·도 선택</option>${SIDO.map(o => `<option value="${o.k}">${o.n}</option>`).join('')}</select><span id="gu">${guField('')}</span></div></div>
+      <label class="fl"><b>동·건물</b><input name="place" maxlength="20" placeholder="예) 역삼동 ○○빌딩"></label>
+    </section>
+    <section class="fsec org"><h3><i>3</i>조건과 연락처</h3>
+      <div class="duo"><label class="fl"><b>급여(원)<em>*</em></b><input name="pay" type="number" inputmode="numeric" placeholder="예) 120000"></label><div class="fl"><b>지급</b>${opts('pm', pairs(['일당', '시급']), '일당', 0, 2)}</div></div>
+      <label class="fl"><b>업체명<em>*</em></b><input name="co" maxlength="20" placeholder="예) ○○식당"></label>
+      <label class="fl"><b>연락처<em>*</em><small>공개 안 됨 · 현장119가 연결</small></b><input name="tel" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000"></label>
+      <label class="fl"><b>한마디</b><textarea name="memo" maxlength="150" placeholder="예) 앞치마 지참, 식사 제공"></textarea></label>
+    </section>
+    <label class="ck"><input type="checkbox" name="agree" value="1">허위 등록 금지와 이용약관에 동의해요. 최저임금 등 근로기준을 지킵니다.</label>
+    <button class="btn org full">${ico('zap')}빈자리 올리고 바로 알림</button>
+    <a class="tline" href="tel:${CONFIG.dial}">${ico('phone')}입력이 어려우면 ${CONFIG.phone}로 전화</a>
+  </form></div>` });
+
+V.vdone = ({ id }) => { const v = Store.vac(id); if (!v) return { redirect: '#/now' }; const n = v.sent ?? v.reach ?? 0;
+  return { title: '등록 완료', html: `<div class="pg"><div class="done"><span class="ck2" style="background:var(--org-s);color:var(--org)">${ico('zap')}</span><h2>빈자리를 올렸어요</h2><p>주변 구직자에게<br>지금 문자 알림을 보냈어요.</p></div>
+    <div class="stat"><div><b style="color:var(--org)">${n}명</b><small>알림 받은 구직자</small></div><div><b style="color:var(--org)">${isNow(v) ? '지금' : hm(v.start)}</b><small>${isNow(v) ? '바로 시작' : dayKo(v.start) + ' 시작'}</small></div></div>
+    <p class="note" style="margin-top:14px;text-align:center">갈 수 있는 사람이 신청하면<br>현장119가 ${esc(CONFIG.phone)}에서 바로 연결 전화를 드려요.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn gry" href="#/mine" data-replace>신청자 보기</a><a class="btn dark" href="#/" data-replace>홈으로</a></div></div>` }; };
+
+/* 빈자리 자세히 + "갈게요" */
+const ETAS = ['10분', '30분', '1시간', '그 이상'];
+V.vac = ({ id }) => {
+  const v = Store.vac(id);
+  if (!v) return Store.ready ? { title: '빈자리', html: `<div class="pg"><div class="done"><span class="ck2" style="background:var(--soft);color:var(--mute)">${ico('clock')}</span><h2>마감된 빈자리예요</h2><p>사람을 이미 구했거나 시간이 지났어요.</p></div><a class="btn org full" href="#/now" data-replace style="margin-top:16px">다른 빈자리 보기</a></div>` }
+    : { title: '빈자리', html: `<div class="pg">${loading()}</div>` };
+  const open = v.st === 'live' && v.exp > Date.now(), mine = !!Store.vtoken(v.id), done = Store.db.applied.includes(v.id), me = Store.db.me || {};
+  const row = (k, val, cls = '') => val ? `<div${cls ? ` class="${cls}"` : ''}><small>${k}</small><b>${val}</b></div>` : '';
+  const box = !open ? `<div class="vbox"><h3>마감된 빈자리예요</h3><p>사람을 이미 구했거나 시간이 지났어요.</p></div>`
+    : mine ? `<div class="vbox"><h3>내가 올린 빈자리예요</h3><p>신청 ${v.apps}명 · 신청자는 '내가 올린 공고'에서 볼 수 있어요.</p></div>`
+    : done ? `<div class="vbox"><h3>${ico('check')} 신청했어요</h3><p>현장119가 곧 전화드려요. 급하면 아래 전화 버튼을 눌러 주세요.</p></div>`
+    : `<form class="vbox" id="apf" data-form="apply" data-id="${v.id}" novalidate><h3>갈 수 있어요?</h3><p>이름과 번호를 남기면 현장119가 바로 연결해 드려요.</p>
+        <div class="frm" style="gap:14px;margin-top:14px">
+        <div class="duo"><label class="fl"><b>이름<em>*</em></b><input name="n" maxlength="10" value="${esc(me.n || '')}" autocomplete="name"></label>
+          <label class="fl"><b>휴대폰<em>*</em></b><input name="tel" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" value="${esc(me.tel || '')}"></label></div>
+        <div class="fl"><b>도착까지<em>*</em></b>${opts('eta', pairs(ETAS), '', 0, 4)}</div>
+        <label class="ck" style="background:#fff"><input type="checkbox" name="agree" value="1"${me.n ? ' checked' : ''}>업체와 현장119에 제 이름과 번호를 알리는 데 동의해요.</label></div></form>`;
+  return { title: '빈자리 긴급', html: `<div class="pg jd">
+    <div style="display:flex;gap:6px;margin-top:6px"><span class="bdg o">빈자리 긴급</span><span class="bdg">${esc(catOf(v.cat).n)}</span><span class="bdg b">${esc(v.region)}</span></div>
+    <h1>${esc(v.t)} ${v.n}명</h1><div class="pay">${v.pay ? won(v.pay) + ` <small>${v.pm === '시급' ? '시급' : '일당'}</small>` : '급여 협의'}</div>
+    <div class="kv">${row('시작', `<span style="color:var(--org-d)">${vWhen(v)}</span>`)}${row('끝', esc(v.hours))}${row('장소', esc(vWhere(v)))}${row('업체', esc(v.co))}${row('신청', v.apps ? v.apps + '명' : '')}${row('한마디', esc(v.memo), 'memo')}</div>
+    ${box}
+    <p class="note" style="margin-top:16px">근무 조건과 임금은 통화로 꼭 확인하세요. 현장119는 정보를 알려 드리며 근로계약에 관여하지 않아요.</p>
+  </div>`, bar: open && !mine && !done ? `<a class="btn gry" href="tel:${CONFIG.dial}">${ico('phone')}전화</a><button class="btn org" form="apf">${ico('zap')}갈게요</button>`
+    : `<a class="btn gry" href="#/now">다른 빈자리</a><a class="btn red" href="tel:${CONFIG.dial}">${ico('phone')}${CONFIG.phone}</a>` };
+};
 
 /* 위쪽 줄: 뒤로 · 선택한 지역 · 화면 이름 */
 const sbar = (x, label) => `<div class="sbar"><button class="ib bk" data-act="back" aria-label="뒤로">${ico('back')}</button><a class="chip" href="#/regions">${ico('pin')}${x ? esc(x.n) : '지역 선택'}</a><small>${label}</small></div>`;
@@ -632,6 +782,7 @@ const regBanners = () => `<a class="rb blue" href="#/post"><span class="bi">${ic
 V.choice = () => ({ title: '구인 등록', html: `<div class="pg">
     <h2 class="ttl" style="margin-top:8px">어떻게 등록할까요?</h2>
     <p class="tsub">편한 방법을 고르세요. 둘 다 바로 알림이 나가요.</p>
+    <a class="vbar" href="tel:${CONFIG.dial}" style="margin-top:14px">${ico('zap')}<span><b>오늘 갑자기 빈 자리?</b><small>전화 한 통 · 주변에 바로 문자</small></span><em>전화</em></a>
     ${regBanners()}
     <p class="cnote">구직자는 무료 · 구인 공고 등록만 유료예요</p>
   </div>` });
@@ -657,7 +808,7 @@ const payShort = j => { const u = payUnit(j); if (u === '협의' && !j.pay) retu
 const has = v => v && v !== '-' && v !== '통화로 확인';
 const kvRows = j => { const row = (k, v, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><small>${k}</small><b>${v}</b></div>`;
   return `<div class="kv">${[
-    row('근무일', esc(j.date)), has(j.time) ? row('출근', esc(j.time)) : '', row('인원', j.n + '명'),
+    row('근무일', esc(j.date)), j.until ? row('모집 마감', `<span style="color:var(--red)">${mdOf(j.until)}까지</span>`) : '', has(j.time) ? row('출근', esc(j.time)) : '', row('인원', j.n + '명'),
     has(j.place) && j.place !== j.region ? row('장소', esc(j.place)) : '', j.lic ? row('필요 면허', esc(j.lic)) : '',
     j.pm ? row('지급', esc(j.pm)) : '', has(j.co) ? row('업체', esc(j.co)) : '',
     has(j.memo) ? row('안내', esc(j.memo), 'memo') : ''].join('')}</div>`; };
@@ -690,6 +841,7 @@ V.seek = ({ sido } = {}) => { const me = Store.db.me || {};
       <div class="fl"><b>가능한 날<small>여러 개 가능</small></b>${opts('days', pairs(DAYS), me.days, 1)}</div>
       <div class="fl"><b>희망 일당</b>${opts('pay', pairs(PAYS), me.pay || '상관없음', 0, 2)}</div>
       <div class="fl"><b>알림 받을 때</b>${opts('when', pairs(WHENS), me.when || WHENS[0], 0, 2)}</div>
+      <label class="ck" style="background:var(--org-s)"><input type="checkbox" name="now" value="1"${me.now === false ? '' : ' checked'} style="accent-color:var(--org)"><span><b style="color:var(--org-d)">빈자리 긴급 알림도 받기</b><br>오늘 갑자기 빈 자리가 생기면 바로 문자로 알려 드려요.</span></label>
       <label class="ck"><input type="checkbox" name="agree" value="1"${me.n ? ' checked' : ''}>일자리 알림 문자를 받고, 업체가 제 연락처로 전화하는 것에 동의합니다.</label>
       <button class="btn green full">${ico('bell')}${me.n ? '구직 조건 바꾸기' : '무료로 구직 등록'}</button>
     </form></div>` }; };
@@ -717,6 +869,7 @@ V.post = ({ sido }) => {
         : `<select name="sido"><option value="">시·도 선택</option>${SIDO.map(o => `<option value="${o.k}">${o.n}</option>`).join('')}</select>`}<span id="gu">${guField(x && x.k)}</span></div></div>
       <label class="fl"><b>상세 위치<em>*</em></b><input name="place" maxlength="30" placeholder="예) 역삼동 ○○빌딩 신축현장"></label>
       <div class="duo"><label class="fl"><b>근무일<em>*</em></b><input name="date" type="date"></label><label class="fl"><b>출근 시간<em>*</em></b><input name="time" type="time"></label></div>
+      <label class="fl"><b>모집 마감일<small>비우면 근무일까지</small></b><input name="until" type="date"></label>
     </section>
     <section class="fsec"><h3><i>3</i>조건과 연락처</h3>
       <label class="fl"><b>급여(원)<em>*</em></b><input name="pay" type="number" inputmode="numeric" placeholder="예) 일당 160000 / 월급 2500000"></label>
@@ -785,14 +938,21 @@ V.more = () => ({ title: '마이', html: `<div class="pg">
 </div>` });
 
 /* 내가 올린 공고: 사람 다 구하면 [마감] */
-V.mine = () => { if (!Store.ready && Store.db.mine.length) return { title: '내가 올린 공고', html: `<div class="pg">${loading()}</div>` };
+V.mine = () => { if (!Store.ready && (Store.db.mine.length || Store.db.myv.length)) return { title: '내가 올린 공고', html: `<div class="pg">${loading()}</div>` };
   const l = Store.db.mine.map(m => Store.job(m.id)).filter(Boolean);
   const st = j => j.st === 'live' ? '<span class="bdg g">게시 중</span>' : j.st === 'closed' ? '<span class="bdg">마감</span>' : '<span class="bdg">결제 전</span>';
+  const vl = Store.db.myv.map(m => Store.vac(m.id)).filter(Boolean);
+  const vst = v => v.st === 'live' && v.exp > Date.now() ? '<span class="bdg o">빈자리 모집 중</span>' : v.st === 'filled' ? '<span class="bdg g">다 구함</span>' : '<span class="bdg">마감</span>';
+  const vHtml = vl.map(v => `<div class="mj"><div style="display:flex;gap:6px;flex-wrap:wrap">${vst(v)}<span class="bdg">${esc(vWhen(v))}</span><span class="bdg b">${esc(v.region)}</span></div>
+      <h3 style="margin-top:8px">${esc(v.t)} ${v.n}명</h3>
+      <div class="ppl">${(v.people || []).filter(p => p.st !== 'no').map(p => `<span class="${p.st === 'ok' ? 'ok' : ''}">${esc(p.n)} · ${esc(p.eta || '-')}${p.st === 'ok' ? ' · 연결됨' : ''}</span>`).join('') || '<span>아직 신청자가 없어요</span>'}</div>
+      ${v.st === 'live' && v.exp > Date.now() ? `<div class="btns"><button class="btn gry" data-act="vclose" data-st="closed" data-id="${v.id}">취소</button><button class="btn org" data-act="vclose" data-st="filled" data-id="${v.id}">다 구했어요</button></div>` : ''}</div>`).join('');
   return { title: '내가 올린 공고', html: `<div class="pg">
+    ${vl.length ? `<div class="lh" style="margin-top:8px"><h3>빈자리 긴급</h3><a href="#/now/new">새로 올리기</a></div>${vHtml}<p class="note" style="margin:10px 0 0">신청자 연락처는 현장119가 확인해 바로 연결 전화를 드려요.</p>${l.length ? '<div class="lh"><h3>일반 공고</h3></div>' : ''}` : ''}
     ${l.map(j => `<div class="mj"><div style="display:flex;gap:6px;flex-wrap:wrap">${st(j)}<span class="bdg">${catOf(j.cat).n}</span><span class="bdg b">${esc(j.region)}</span></div>
       <h3 style="margin-top:8px;font-size:17px;font-weight:800">${esc(j.t)}</h3>
       <div class="btns" style="margin-top:10px"><a class="btn gry" href="#/job/${j.id}">공고 보기</a>${j.st === 'live' ? `<button class="btn dark" data-act="close" data-id="${j.id}">마감하기</button>` : ''}</div></div>`).join('')
-      || `<div class="emp">아직 올린 공고가 없어요</div><a class="btn navy full" href="#/reg">사람 구하기</a>`}
+      || (vl.length ? '' : `<div class="emp">아직 올린 공고가 없어요</div><a class="btn navy full" href="#/reg">사람 구하기</a>`)}
     <p class="note" style="margin-top:14px">사람을 다 구했으면 꼭 마감해 주세요. 전화(${CONFIG.phone})로 "마감해 주세요" 하셔도 돼요.</p>
   </div>` }; };
 
@@ -913,6 +1073,10 @@ Router.add('/branch', V.branch);
 Router.add('/branch/:sido', V.branch);
 Router.add('/legal/:k', V.legal);
 Router.add('/admin', V.admin);
+Router.add('/now', V.now, { tab: 'home' });
+Router.add('/now/new', V.vnew, { tab: 'reg' });
+Router.add('/vdone/:id', V.vdone);
+Router.add('/v/:id', V.vac);
 
 /* ----- 10. 동작 · 폼 ----- */
 let tt;
@@ -926,7 +1090,8 @@ const busy = async (el, fn) => {
   try { await fn(); } catch (e) { toast(e.message || '잠시 후 다시 해 주세요'); } finally { delete el.dataset.busy; if (btn) btn.disabled = false; }
 };
 /* 목록 화면이면 서버에서 받은 새 내용으로 다시 그림 (입력 중인 화면은 건드리지 않음) */
-const refresh = () => { if (!/^#\/(regions|alerts|mine|admin|job\/.*)?$/.test(Nav.hash())) return; const y = $('view').scrollTop; Router.render(); $('view').scrollTop = y; };
+const refresh = () => { const h = Nav.hash();
+  if (!/^#\/(regions|alerts|mine|admin|now|job\/.*|v\/.*)?$/.test(h) || (/^#\/v\//.test(h) && $('apf'))) return;  /* "갈게요" 입력 중이면 건드리지 않음 */ const y = $('view').scrollTop; Router.render(); $('view').scrollTop = y; };
 
 const A = {
   back: () => Nav.back(),
@@ -948,6 +1113,9 @@ const A = {
   plan: b => { PAY.plan = b.dataset.k; Router.render(); },
   urgent: () => { PAY.urgent = !PAY.urgent; Router.render(); },
   adTab: b => { AD.tab = b.dataset.k; Router.render(); },
+  vclose: b => { const id = b.dataset.id, filled = b.dataset.st === 'filled'; if (!confirm(filled ? '사람을 다 구했나요? 목록에서 내려가요.' : '이 빈자리를 취소할까요?')) return;
+    busy(b, async () => { await Api.rpc('close_vac', { p_id: +id, p_token: Store.vtoken(id), p_st: b.dataset.st });
+      const v = Store.vac(id); if (v) v.st = b.dataset.st; toast(filled ? '마감했어요. 수고하셨어요' : '취소했어요'); refresh(); }); },
   payDone: b => { const id = b.dataset.id;
     busy(b, async () => {
       const r = await Api.rpc('pay_job', { p_id: +id, p_token: Store.token(id), p_plan: PAY.plan, p_urgent: PAY.urgent });
@@ -958,17 +1126,34 @@ const A = {
 const FORMS = {
   seek: (f, d) => { const bad = need(d, ['n', 'tel', 'age', 'cats', 'regions', 'agree']);
     const rg = String(d.regions || '').split(',').filter(Boolean); d.sidos = rg.includes('*') ? [d.ssido] : []; d.regions = rg.filter(r => r !== '*').join(','); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
-    const me = { n: d.n.trim(), tel: d.tel.trim(), age: d.age, cats: d.cats.split(','), regions: d.regions ? d.regions.split(',') : [], sidos: d.sidos, days: d.days ? d.days.split(',') : [], pay: d.pay || '', when: d.when || WHENS[0], token: (Store.db.me || {}).token || '' };
+    const me = { n: d.n.trim(), tel: d.tel.trim(), age: d.age, cats: d.cats.split(','), regions: d.regions ? d.regions.split(',') : [], sidos: d.sidos, days: d.days ? d.days.split(',') : [], pay: d.pay || '', when: d.when || WHENS[0], now: !!d.now, token: (Store.db.me || {}).token || '' };
     busy(f, async () => { const r = await Api.rpc('save_seeker', { p: me }); me.token = r.token; Store.db.me = me; Store.save(); go('#/seeked', true); });
     return []; },
-  post: (f, d) => { const bad = need(d, ['sido', 'cat', 't', 'n', 'region', 'place', 'date', 'time', 'pay', 'co', 'tel', 'agree'].concat(d.cat === 'drive' ? ['lic'] : [])); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
+  post: (f, d) => { const bad = need(d, ['sido', 'cat', 't', 'n', 'region', 'place', 'date', 'time', 'pay', 'co', 'tel', 'agree'].concat(d.cat === 'drive' ? ['lic'] : [])); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (d.until && d.until < todayIso()) { toast('모집 마감일이 이미 지났어요'); bad.push('until'); } if (bad.length) return bad;
     const [, mo, da] = d.date.split('-');
-    const p = { sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, work_date: d.date, time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', lic: d.cat === 'drive' ? d.lic : '' };
+    const p = { sido: d.sido, cat: d.cat, t: d.t.trim(), co: d.co.trim(), region: d.region.trim(), place: d.place.trim(), date: `${+mo}/${+da}`, work_date: d.date, until: d.until || '', time: d.time + ' 출근', pay: +d.pay, pm: d.pm || '당일 지급', n: Math.max(1, +d.n || 1), tel: d.tel.trim(), memo: (d.memo || '').trim() || '-', lic: d.cat === 'drive' ? d.lic : '' };
     busy(f, async () => {
       const r = await Api.rpc('create_job', { p });
       Store.db.mine.unshift({ id: String(r.id), token: r.token }); Store.put(r); Store.save();
       PAY.plan = 'one'; PAY.urgent = false; go('#/pay/' + r.id, true);
     });
+    return []; },
+  vnew: (f, d) => { const bad = need(d, ['cat', 't', 'n', 'whenk', 'sido', 'region', 'pay', 'co', 'tel', 'agree']); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel');
+    if (d.whenk === 'set' && !d.vtime) bad.push('vtime'); if (bad.length) return bad;
+    const start = d.whenk === 'set' ? kst(Date.now() + (+d.vday || 0) * 864e5).slice(0, 10) + 'T' + d.vtime
+      : kst(Date.now() + ({ now: 0, h1: 60, h2: 120 }[d.whenk] || 0) * 60e3).slice(0, 16);
+    if (d.whenk === 'set' && new Date(start + ':00+09:00').getTime() < Date.now() - 30 * 60e3) { toast('이미 지난 시간이에요. 내일로 바꿔 주세요'); return ['vtime']; }
+    const p = { sido: d.sido, cat: d.cat, t: d.t.trim(), n: Math.max(1, +d.n || 1), start, hours: (d.hours || '').trim(), region: d.region.trim(), place: (d.place || '').trim(),
+      pay: +d.pay, pm: d.pm || '일당', co: d.co.trim(), tel: d.tel.trim(), memo: (d.memo || '').trim() };
+    busy(f, async () => { const r = await Api.rpc('create_vac', { p });
+      Store.db.myv.unshift({ id: String(r.id), token: r.token }); Store.putV(r); Store.save(); go('#/vdone/' + r.id, true); });
+    return []; },
+  apply: (f, d) => { const bad = need(d, ['n', 'tel', 'eta', 'agree']); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
+    const id = f.dataset.id;
+    busy(f, async () => { const r = await Api.rpc('apply_vac', { p_id: +id, p: { n: d.n.trim(), tel: d.tel.trim(), eta: d.eta } });
+      if (!Store.db.applied.includes(id)) Store.db.applied.push(id); Store.save();
+      const v = Store.vac(id); if (v && r.apps) v.apps = r.apps;
+      toast(r.again ? '이미 신청했어요. 곧 전화드려요' : '신청했어요! 현장119가 곧 전화드려요'); Router.render(); });
     return []; },
   branch: (f, d) => { const bad = need(d, ['n', 'tel', 'kind', 'region']); if (!telOk(d.tel) && !bad.includes('tel')) bad.push('tel'); if (bad.length) return bad;
     const p = { n: d.n.trim(), tel: d.tel.trim(), kind: d.kind, region: `${sidoBy(d.region).n} ${(d.gu || '').trim()}`.trim(), job: (d.job || '').trim() };
@@ -999,6 +1184,7 @@ function bind() {
       if (box.hasAttribute('data-multi')) { op.classList.toggle('on'); inp.value = [...box.querySelectorAll('.on')].map(x => x.dataset.v).join(','); }
       else { box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === op)); inp.value = op.dataset.v; }
       if (box.dataset.name === 'cat' && $('lic')) $('lic').hidden = op.dataset.v !== 'drive';
+      if (box.dataset.name === 'whenk' && $('vset')) $('vset').hidden = op.dataset.v !== 'set';
       box.classList.remove('bad'); return; }
     const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act]) { e.preventDefault(); A[b.dataset.act](b); }
   });
@@ -1026,6 +1212,8 @@ Router.render();
 Store.sync().then(refresh);
 /* 다른 앱 보다가 돌아오면 1분마다 새로 받아 옴 */
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - Store.syncedAt > 60e3) Store.sync().then(refresh); });
+/* 빈자리는 분 단위로 바뀌므로 홈·빈자리·내 공고 화면에서는 40초마다 새로 받아 옴 */
+setInterval(() => { if (!document.hidden && /^#\/(now|mine)?$/.test(Nav.hash())) Store.sync().then(refresh); }, 40e3);
 </script>
 </body>
 </html>
